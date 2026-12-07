@@ -1,0 +1,3319 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUREUM BARBER STUDIO — Your Style. Your Identity. | Look Sharp. Feel Confident.</title>
+  <meta name="description" content="AUREUM BARBER STUDIO — Premium erkaklar barber saloni. Andijon shahri, Xo‘jaobod tumani, 152-uy. Zamonaviy soch turmaklari, soqol parvarishi va onlayn navbatga yozilish." />
+  <meta name="keywords" content="barber shop, barber salon, Andijon, Xo'jaobod, soch olish, fade haircut, soqol parvarishi, online booking" />
+  <meta property="og:title" content="AUREUM BARBER STUDIO — Look Sharp. Feel Confident." />
+  <meta property="og:description" content="Har bir soch turmagi — o‘ziga xos uslub! 3 tilda xizmat, 15 turmak galereyasi, onlayn navbat va boshqaruv paneli." />
+  <meta property="og:type" content="website" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'Playfair Display', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            gold: {
+              300: '#F3DC8B',
+              400: '#E5C158',
+              500: '#D4AF37',
+              600: '#B59124',
+              700: '#8E6F16',
+            },
+            obsidian: {
+              850: '#141417',
+              900: '#0E0E11',
+              950: '#070709',
+            }
+          },
+          boxShadow: {
+            gold: '0 10px 30px -5px rgba(212, 175, 55, 0.25)',
+            'gold-lg': '0 20px 50px -10px rgba(212, 175, 55, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Custom luxury animations, sheen effects, and scroll reveal transitions */
+    :root {
+      --gold-primary: #D4AF37;
+      --gold-bright: #E5C158;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    /* Gold gradient text */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #F5E095 0%, #D4AF37 45%, #B08A1E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Gold shimmer button effect */
+    .btn-gold {
+      background: linear-gradient(135deg, #E5C158 0%, #D4AF37 55%, #B38D20 100%);
+      color: #09090B;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-25deg);
+      transition: left 0.6s ease;
+    }
+
+    .btn-gold:hover::after {
+      left: 150%;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -6px rgba(212, 175, 55, 0.48);
+      filter: brightness(1.04);
+    }
+
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    /* Gold border hover card */
+    .luxury-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .luxury-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212, 175, 55, 0.65);
+      box-shadow: 0 18px 38px -12px rgba(212, 175, 55, 0.22);
+    }
+
+    /* Image hover zoom inside card */
+    .zoom-media img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+
+    .luxury-card:hover .zoom-media img {
+      transform: scale(1.08);
+    }
+
+    /* Scroll reveal animation */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Preloader spin */
+    @keyframes goldPulseRing {
+      0% { transform: scale(0.92); opacity: 0.55; }
+      50% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(0.92); opacity: 0.55; }
+    }
+
+    .preloader-ring {
+      animation: goldPulseRing 1.8s infinite ease-in-out;
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 55, 0.8);
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-zinc-900 dark:bg-obsidian-950 dark:text-zinc-100 antialiased selection:bg-gold-500 selection:text-obsidian-950 transition-colors duration-300">
+
+  <!-- ===================================================================== -->
+  <!-- 1. PREMIUM PRELOADER ANIMATION                                       -->
+  <!-- ===================================================================== -->
+  <div id="preloader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-obsidian-950 text-white transition-opacity duration-500">
+    <div class="relative flex items-center justify-center w-24 h-24 rounded-full border border-gold-500/40 preloader-ring">
+      <div class="w-16 h-16 rounded-full border border-gold-400/70 flex items-center justify-center bg-obsidian-900">
+        <!-- SVG Scissors / Razor Emblem -->
+        <svg class="w-8 h-8 text-gold-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="6" cy="6" r="3" />
+          <circle cx="6" cy="18" r="3" />
+          <line x1="20" y1="4" x2="8.12" y2="15.88" />
+          <line x1="14.47" y1="14.48" x2="20" y2="20" />
+          <line x1="8.12" y1="8.12" x2="12" y2="12" />
+        </svg>
+      </div>
+    </div>
+    <p class="mt-5 font-display text-lg tracking-[0.28em] text-gold-400 uppercase">AUREUM BARBER</p>
+    <p id="preloader-sub" class="mt-1 text-xs tracking-widest text-zinc-400 uppercase">LOOK SHARP. FEEL CONFIDENT.</p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. TOAST NOTIFICATION BANNER (NO alert() EVER USED)                   -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[95] flex flex-col gap-2.5 max-w-sm w-full px-4 sm:px-0 pointer-events-none" aria-live="polite"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. STICKY LUXURY NAVIGATION BAR                                     -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/85 dark:bg-obsidian-950/85 border-b border-zinc-200/80 dark:border-gold-500/20 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20 gap-3">
+
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 shrink-0 group">
+          <div class="w-10 h-10 rounded-xl bg-obsidian-950 dark:bg-obsidian-900 border border-gold-500/50 flex items-center justify-center shadow-gold group-hover:border-gold-400 transition">
+            <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display text-sm sm:text-base font-bold tracking-[0.14em] text-zinc-900 dark:text-white">
+              AUREUM <span class="text-gold-500">BARBER</span>
+            </span>
+            <span class="block text-[10px] tracking-[0.2em] uppercase text-zinc-500 dark:text-zinc-400">
+              ANDIJON • XO‘JAOBOD
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-6 text-sm font-medium" aria-label="Primary Navigation">
+          <a href="#home" data-i18n="nav_home" class="hover:text-gold-500 transition py-1">Bosh sahifa</a>
+          <a href="#haircuts" data-i18n="nav_haircuts" class="hover:text-gold-500 transition py-1">Turmaklar</a>
+          <a href="#services" data-i18n="nav_services" class="hover:text-gold-500 transition py-1">Xizmatlar</a>
+          <a href="#booking" data-i18n="nav_booking" class="hover:text-gold-500 transition py-1">Navbat</a>
+          <a href="#barbers" data-i18n="nav_barbers" class="hover:text-gold-500 transition py-1">Ustalar</a>
+          <a href="#gallery" data-i18n="nav_gallery" class="hover:text-gold-500 transition py-1">Galereya</a>
+          <a href="#reviews" data-i18n="nav_reviews" class="hover:text-gold-500 transition py-1">Fikrlar</a>
+          <a href="#contact" data-i18n="nav_contact" class="hover:text-gold-500 transition py-1">Manzil</a>
+        </nav>
+
+        <!-- Right Controls: Search, Language Switcher, Theme Toggle, Admin Button -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <!-- Instant Site Search Button -->
+          <button id="open-search-btn" type="button" aria-label="Search" class="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-gold-500/60 bg-white/70 dark:bg-obsidian-900/80 text-zinc-700 dark:text-zinc-200 hover:text-gold-500 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </button>
+
+          <!-- Trilingual Switcher: UZ | RU | EN -->
+          <div class="flex items-center rounded-xl border border-zinc-200 dark:border-gold-500/30 bg-zinc-100 dark:bg-obsidian-900 p-0.5 text-xs font-semibold" role="group" aria-label="Language Switcher">
+            <button type="button" data-lang-btn="uz" class="lang-btn px-2.5 py-1.5 rounded-lg transition cursor-pointer bg-gold-500 text-obsidian-950">UZ</button>
+            <button type="button" data-lang-btn="ru" class="lang-btn px-2.5 py-1.5 rounded-lg transition cursor-pointer text-zinc-600 dark:text-zinc-300 hover:text-gold-500">RU</button>
+            <button type="button" data-lang-btn="en" class="lang-btn px-2.5 py-1.5 rounded-lg transition cursor-pointer text-zinc-600 dark:text-zinc-300 hover:text-gold-500">EN</button>
+          </div>
+
+          <!-- Dark / Light Mode Toggle -->
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle Dark/Light Mode" class="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-gold-500/60 bg-white/70 dark:bg-obsidian-900/80 text-zinc-700 dark:text-gold-400 transition cursor-pointer">
+            <!-- Sun icon (visible in dark mode) -->
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <!-- Moon icon (visible in light mode) -->
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+          </button>
+
+          <!-- Admin Panel Trigger -->
+          <button id="open-admin-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gold-500/50 bg-gold-500/10 hover:bg-gold-500 hover:text-obsidian-950 text-gold-600 dark:text-gold-400 text-xs font-semibold tracking-wide transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0110 0v4" />
+            </svg>
+            <span data-i18n="admin_btn">Admin</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" type="button" aria-label="Open Menu" class="xl:hidden p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-obsidian-900 text-zinc-800 dark:text-zinc-100 hover:border-gold-500 transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-Down Drawer -->
+    <div id="mobile-drawer" class="hidden xl:hidden border-t border-zinc-200 dark:border-gold-500/20 bg-white/95 dark:bg-obsidian-950/95 backdrop-blur-xl">
+      <div class="px-4 py-5 space-y-2 text-sm font-medium">
+        <a href="#home" data-i18n="nav_home" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-gold-500/10 hover:text-gold-500 transition">Bosh sahifa</a>
+        <a href="#haircuts" data-i18n="nav_haircuts" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-gold-500/10 hover:text-gold-500 transition">Turmaklar</a>
+        <a href="#services" data-i18n="nav_services" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-gold-500/10 hover:text-gold-500 transition">Xizmatlar</a>
+        <a href="#booking" data-i18n="nav_booking" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-gold-500/10 hover:text-gold-500 transition">Navbat</a>
+        <a href="#barbers" data-i18n="nav_barbers" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-gold-500/10 hover:text-gold-500 transition">Ustalar</a>
+        <a href="#gallery" data-i18n="nav_gallery" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-gold-500/10 hover:text-gold-500 transition">Galereya</a>
+        <a href="#reviews" data-i18n="nav_reviews" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-gold-500/10 hover:text-gold-500 transition">Fikrlar</a>
+        <a href="#contact" data-i18n="nav_contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-gold-500/10 hover:text-gold-500 transition">Manzil</a>
+        <div class="pt-2 border-t border-zinc-200 dark:border-zinc-800">
+          <button id="mobile-admin-btn" type="button" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-gold-500/50 bg-gold-500/15 text-gold-500 font-semibold cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0110 0v4" />
+            </svg>
+            <span data-i18n="admin_panel_title">Administrator Paneli</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 4. HERO SECTION                                                       -->
+  <!-- ===================================================================== -->
+  <section id="home" class="relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24">
+    <!-- Ambient Gold Glows -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-[28rem] h-[28rem] rounded-full bg-gold-400/10 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-500/40 bg-gold-500/10 text-gold-600 dark:text-gold-400 text-xs font-semibold tracking-[0.18em] uppercase">
+            <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+            <span data-i18n="hero_badge">LOOK SHARP. FEEL CONFIDENT.</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight leading-[1.08] text-zinc-900 dark:text-white">
+            YOUR STYLE.<br />
+            <span class="text-gold-gradient">YOUR IDENTITY.</span>
+          </h1>
+
+          <p data-i18n="hero_motto" class="text-lg sm:text-xl font-medium text-gold-600 dark:text-gold-400">
+            Har bir soch turmagi — o‘ziga xos uslub!
+          </p>
+
+          <p data-i18n="hero_desc" class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Hashamatli muhit, aniqlik bilan bajariladigan zamonaviy fade va klassik turmaklar, professional ustalar va qulay onlayn navbat tizimi.
+          </p>
+
+          <!-- Three Required Hero CTA Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+            <a href="#booking" class="btn-gold px-6 py-3.5 rounded-2xl text-sm font-bold tracking-wide inline-flex items-center gap-2 shadow-gold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span data-i18n="cta_book">Hoziroq yozilish</span>
+            </a>
+
+            <a href="#services" class="px-6 py-3.5 rounded-2xl border border-zinc-300 dark:border-gold-500/40 bg-white/80 dark:bg-obsidian-900/80 hover:border-gold-500 text-zinc-900 dark:text-white hover:text-gold-500 text-sm font-semibold tracking-wide transition">
+              <span data-i18n="cta_services">Xizmatlarimiz</span>
+            </a>
+
+            <a href="#barbers" class="px-6 py-3.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:border-gold-500/60 text-zinc-700 dark:text-zinc-300 hover:text-gold-500 text-sm font-semibold tracking-wide transition">
+              <span data-i18n="cta_about">Biz haqimizda</span>
+            </a>
+          </div>
+
+          <!-- Animated Counters Row -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-zinc-200 dark:border-zinc-800/90 max-w-lg mx-auto lg:mx-0">
+            <div class="text-center lg:text-left">
+              <div class="font-display text-2xl sm:text-3xl font-bold text-gold-500" data-counter="15">0</div>
+              <div data-i18n="stat_styles" class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Soch turmaklari</div>
+            </div>
+            <div class="text-center lg:text-left">
+              <div class="font-display text-2xl sm:text-3xl font-bold text-gold-500" data-counter="8">0</div>
+              <div data-i18n="stat_services" class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Asosiy xizmatlar</div>
+            </div>
+            <div class="text-center lg:text-left">
+              <div class="font-display text-2xl sm:text-3xl font-bold text-gold-500" data-counter="3">0</div>
+              <div data-i18n="stat_langs" class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Til qo‘llab-quvvatlovi</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Photograph: Barber Cutting Client's Hair -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-3xl overflow-hidden border border-gold-500/40 shadow-gold-lg bg-obsidian-900 aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/4.3]">
+            <img
+              id="hero-barber-img"
+              src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=85"
+              alt="Professional barber cutting a client's hair in luxury barber shop"
+              class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/20 to-transparent"></div>
+
+            <!-- Floating Gold Caption Badge -->
+            <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 rounded-2xl backdrop-blur-md bg-obsidian-950/75 border border-gold-500/35 p-4 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold">LOOK SHARP. FEEL CONFIDENT.</p>
+                <p id="hero-card-caption" data-i18n="hero_img_caption" class="text-sm text-white font-medium mt-0.5">
+                  Har bir detalda aniqlik va zamonaviy erkaklar uslubi
+                </p>
+              </div>
+              <span class="shrink-0 w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-500/50 flex items-center justify-center text-gold-400 font-display font-bold">
+                ✦
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. HAIRCUT GALLERY (ALL 15 REQUIRED STYLES)                           -->
+  <!-- ===================================================================== -->
+  <section id="haircuts" class="py-16 lg:py-24 bg-white dark:bg-obsidian-900/50 border-y border-zinc-200/70 dark:border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-on-scroll">
+        <div>
+          <p class="text-xs font-bold tracking-[0.22em] uppercase text-gold-500 mb-2" data-i18n="haircuts_kicker">15 SIGNATURE STYLES</p>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white" data-i18n="haircuts_title">
+            Soch Turmaklari Galereyasi
+          </h2>
+          <p class="mt-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl" data-i18n="haircuts_subtitle">
+            O‘zingizga mos uslubni tanlang va bir bosish bilan onlayn navbatga yoziling. Narxlar administrator tomonidan tahrirlanadi.
+          </p>
+        </div>
+
+        <!-- Quick Haircut Filter Input -->
+        <div class="w-full md:w-72">
+          <div class="relative">
+            <input
+              id="haircut-filter-input"
+              type="text"
+              data-i18n-placeholder="haircut_search_ph"
+              placeholder="Turmak nomini qidiring..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-obsidian-950 text-sm focus:outline-none focus:border-gold-500 transition"
+            />
+            <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 15 Haircut Cards Grid -->
+      <div id="haircut-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 sm:gap-6">
+        <!-- Populated dynamically via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. SERVICES SECTION (ALL 8 REQUIRED SERVICES WITH EDITABLE PRICES)    -->
+  <!-- ===================================================================== -->
+  <section id="services" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal-on-scroll">
+        <p class="text-xs font-bold tracking-[0.22em] uppercase text-gold-500 mb-2" data-i18n="services_kicker">BARBER & GROOMING</p>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white" data-i18n="services_title">
+          Xizmatlarimiz
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400" data-i18n="services_subtitle">
+          Har bir xizmat uchun narx maydoni belgilangan bo‘lib, administrator paneli orqali haqiqiy narxlarni kiritish va yangilash mumkin.
+        </p>
+      </div>
+
+      <!-- Services Cards Grid -->
+      <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Populated dynamically via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. ONLINE BOOKING SYSTEM (WITH DOUBLE-BOOKING PREVENTION)            -->
+  <!-- ===================================================================== -->
+  <section id="booking" class="py-16 lg:py-24 bg-white dark:bg-obsidian-900/50 border-y border-zinc-200/70 dark:border-zinc-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal-on-scroll">
+        <p class="text-xs font-bold tracking-[0.22em] uppercase text-gold-500 mb-2" data-i18n="booking_kicker">ONLINE APPOINTMENT</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white" data-i18n="booking_title">
+          Onlayn Navbatga Yozilish
+        </h2>
+        <p class="mt-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-400" data-i18n="booking_subtitle">
+          Qulay sana va vaqtni tanlang. Bir usta uchun bir xil vaqtga ikki mijoz yozilishi tizim tomonidan avtomatik oldi olinadi.
+        </p>
+      </div>
+
+      <div class="rounded-3xl border border-gold-500/35 bg-stone-50 dark:bg-obsidian-950 p-6 sm:p-10 shadow-gold reveal-on-scroll">
+        <form id="booking-form" class="space-y-6" novalidate>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <!-- Client Name -->
+            <div>
+              <label for="booking-name" class="block text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 mb-2" data-i18n="lbl_name">
+                Ismingiz *
+              </label>
+              <input
+                id="booking-name"
+                name="name"
+                type="text"
+                required
+                data-i18n-placeholder="ph_name"
+                placeholder="Ismingizni kiriting"
+                class="w-full px-4 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-900 text-sm focus:outline-none focus:border-gold-500 transition"
+              />
+            </div>
+
+            <!-- Phone Number -->
+            <div>
+              <label for="booking-phone" class="block text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 mb-2" data-i18n="lbl_phone">
+                Telefon raqami *
+              </label>
+              <input
+                id="booking-phone"
+                name="phone"
+                type="tel"
+                required
+                data-i18n-placeholder="ph_phone"
+                placeholder="+998 (90) 000-00-00"
+                class="w-full px-4 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-900 text-sm focus:outline-none focus:border-gold-500 transition"
+              />
+            </div>
+
+            <!-- Selected Service -->
+            <div>
+              <label for="booking-service" class="block text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 mb-2" data-i18n="lbl_service">
+                Tanlangan xizmat *
+              </label>
+              <select
+                id="booking-service"
+                name="service"
+                class="w-full px-4 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-900 text-sm focus:outline-none focus:border-gold-500 transition"
+              ></select>
+            </div>
+
+            <!-- Selected Barber -->
+            <div>
+              <label for="booking-barber" class="block text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 mb-2" data-i18n="lbl_barber">
+                Barber ustasi *
+              </label>
+              <select
+                id="booking-barber"
+                name="barber"
+                class="w-full px-4 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-900 text-sm focus:outline-none focus:border-gold-500 transition"
+              ></select>
+            </div>
+
+            <!-- Selected Haircut Style (Optional / Pre-filled from Haircut Gallery) -->
+            <div>
+              <label for="booking-haircut" class="block text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 mb-2" data-i18n="lbl_haircut">
+                Soch turmagi (ixtiyoriy)
+              </label>
+              <select
+                id="booking-haircut"
+                name="haircut"
+                class="w-full px-4 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-900 text-sm focus:outline-none focus:border-gold-500 transition"
+              ></select>
+            </div>
+
+            <!-- Date -->
+            <div>
+              <label for="booking-date" class="block text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 mb-2" data-i18n="lbl_date">
+                Sana *
+              </label>
+              <input
+                id="booking-date"
+                name="date"
+                type="date"
+                required
+                class="w-full px-4 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-900 text-sm focus:outline-none focus:border-gold-500 transition"
+              />
+            </div>
+
+          </div>
+
+          <!-- Time Slots Selector -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 mb-2.5" data-i18n="lbl_time">
+              Vaqt oralig‘ini tanlang *
+            </label>
+            <div id="time-slots-container" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
+              <!-- Populated dynamically based on date & barber availability -->
+            </div>
+            <p id="slot-status-note" class="mt-2 text-xs text-zinc-500 dark:text-zinc-400"></p>
+          </div>
+
+          <!-- Validation / Conflict Alert Box -->
+          <div id="booking-feedback" class="hidden rounded-2xl p-4 text-sm font-medium"></div>
+
+          <!-- Submit Button -->
+          <div class="pt-2">
+            <button type="submit" class="btn-gold w-full sm:w-auto px-8 py-4 rounded-2xl text-sm font-bold tracking-wider uppercase shadow-gold cursor-pointer">
+              <span data-i18n="btn_book_submit">Navbatga yozilish</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. BARBER MASTERS SECTION (NO FAKE NAMES/EXPERIENCE BEFORE ENTRY)     -->
+  <!-- ===================================================================== -->
+  <section id="barbers" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal-on-scroll">
+        <div>
+          <p class="text-xs font-bold tracking-[0.22em] uppercase text-gold-500 mb-2" data-i18n="barbers_kicker">MASTER BARBERS</p>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white" data-i18n="barbers_title">
+            Barber Ustalar
+          </h2>
+          <p class="mt-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl" data-i18n="barbers_subtitle">
+            Ustalar profillari faqat haqiqiy ma’lumotlar kiritilgandan so‘ng aks etadi.
+          </p>
+        </div>
+
+        <button id="barbers-add-trigger" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gold-500/50 bg-gold-500/10 hover:bg-gold-500 hover:text-obsidian-950 text-gold-600 dark:text-gold-400 text-xs font-semibold transition cursor-pointer self-start md:self-auto">
+          <span>+</span>
+          <span data-i18n="btn_add_barber_admin">Usta qo‘shish (Admin)</span>
+        </button>
+      </div>
+
+      <div id="barbers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Populated dynamically: shows honest empty state until real barbers are added -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 9. VISUAL GALLERY SECTION (6 CATEGORIES + LIGHTBOX MODAL)             -->
+  <!-- ===================================================================== -->
+  <section id="gallery" class="py-16 lg:py-24 bg-white dark:bg-obsidian-900/50 border-y border-zinc-200/70 dark:border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-on-scroll">
+        <div>
+          <p class="text-xs font-bold tracking-[0.22em] uppercase text-gold-500 mb-2" data-i18n="gallery_kicker">VISUAL SHOWCASE</p>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white" data-i18n="gallery_title">
+            Galereya
+          </h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="gallery-tabs" class="flex flex-wrap gap-2">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 10. CLIENT REVIEWS SECTION (NO FAKE REVIEWS PRETENDING TO BE REAL)    -->
+  <!-- ===================================================================== -->
+  <section id="reviews" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal-on-scroll">
+        <p class="text-xs font-bold tracking-[0.22em] uppercase text-gold-500 mb-2" data-i18n="reviews_kicker">CLIENT FEEDBACK</p>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white" data-i18n="reviews_title">
+          Mijozlar Fikri
+        </h2>
+        <p class="mt-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-400" data-i18n="reviews_subtitle">
+          Faqat haqiqiy mijozlar tomonidan yuborilgan fikrlar ko‘rsatiladi. Tajribangizni baham ko‘ring.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left: Submit Review Form -->
+        <div class="lg:col-span-5 rounded-3xl border border-gold-500/35 bg-white dark:bg-obsidian-900 p-6 sm:p-8 shadow-gold reveal-on-scroll">
+          <h3 class="font-display text-xl font-bold text-zinc-900 dark:text-white mb-5" data-i18n="review_form_title">
+            Fikr qoldirish
+          </h3>
+
+          <form id="review-form" class="space-y-4" novalidate>
+            <!-- Star Rating Selector -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 mb-2" data-i18n="lbl_rating">
+                Baholash (1–5 yulduz) *
+              </label>
+              <div id="star-rating-input" class="flex items-center gap-1.5" role="radiogroup" aria-label="Star Rating">
+                <!-- 5 star buttons generated via JS -->
+              </div>
+              <input type="hidden" id="review-rating-value" value="5" />
+            </div>
+
+            <!-- Reviewer Name -->
+            <div>
+              <label for="review-name" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 mb-1.5" data-i18n="lbl_reviewer_name">
+                Ismingiz *
+              </label>
+              <input
+                id="review-name"
+                type="text"
+                required
+                data-i18n-placeholder="ph_reviewer_name"
+                placeholder="Ismingiz"
+                class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-stone-50 dark:bg-obsidian-950 text-sm focus:outline-none focus:border-gold-500 transition"
+              />
+            </div>
+
+            <!-- Review Text -->
+            <div>
+              <label for="review-text" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 mb-1.5" data-i18n="lbl_review_text">
+                Fikringiz *
+              </label>
+              <textarea
+                id="review-text"
+                rows="3"
+                required
+                data-i18n-placeholder="ph_review_text"
+                placeholder="Xizmat sifati va natija haqida yozing..."
+                class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-stone-50 dark:bg-obsidian-950 text-sm focus:outline-none focus:border-gold-500 transition"
+              ></textarea>
+            </div>
+
+            <!-- Optional Photo Upload -->
+            <div>
+              <label for="review-photo" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 mb-1.5" data-i18n="lbl_review_photo">
+                Rasm qo‘shish (ixtiyoriy)
+              </label>
+              <input
+                id="review-photo"
+                type="file"
+                accept="image/*"
+                class="block w-full text-xs text-zinc-500 dark:text-zinc-400 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-gold-500/15 file:text-gold-600 dark:file:text-gold-400 hover:file:bg-gold-500/25 cursor-pointer"
+              />
+              <div id="review-photo-preview" class="mt-2 hidden">
+                <img src="" alt="Preview" class="h-20 w-20 object-cover rounded-xl border border-gold-500/40" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn-gold w-full py-3.5 rounded-xl text-xs sm:text-sm font-bold tracking-wider uppercase cursor-pointer">
+              <span data-i18n="btn_submit_review">Fikrni yuborish</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Reviews Display Area -->
+        <div id="reviews-list" class="lg:col-span-7 space-y-5">
+          <!-- Populated dynamically: shows clear empty state when no real reviews exist -->
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 11. LOCATION & CONTACT SECTION (ANDIJON, XO'JAOBOD, 152-UY)          -->
+  <!-- ===================================================================== -->
+  <section id="contact" class="py-16 lg:py-24 bg-white dark:bg-obsidian-900/50 border-t border-zinc-200/70 dark:border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal-on-scroll">
+        <p class="text-xs font-bold tracking-[0.22em] uppercase text-gold-500 mb-2" data-i18n="contact_kicker">VISIT & CONNECT</p>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white" data-i18n="contact_title">
+          Manzil va Aloqa
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal-on-scroll">
+
+        <!-- Contact Details Card -->
+        <div class="lg:col-span-5 rounded-3xl border border-gold-500/35 bg-stone-50 dark:bg-obsidian-950 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-5">
+            <!-- Address -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-500 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider font-semibold text-zinc-500 dark:text-zinc-400" data-i18n="lbl_address">Manzil</p>
+                <p class="text-base font-bold text-zinc-900 dark:text-white mt-0.5">
+                  Andijon shahri, Xo‘jaobod tumani, 152-uy.
+                </p>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-500 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider font-semibold text-zinc-500 dark:text-zinc-400" data-i18n="lbl_phone_slot">Telefon raqami</p>
+                <a id="contact-phone-link" href="tel:" class="text-base font-bold text-gold-600 dark:text-gold-400 hover:underline mt-0.5 inline-block">
+                  <span id="contact-phone-text" data-i18n="not_set_yet">Admin panelda kiritiladi</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Working Hours -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-500 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider font-semibold text-zinc-500 dark:text-zinc-400" data-i18n="lbl_hours">Ish vaqti</p>
+                <p id="contact-hours-text" class="text-sm font-semibold text-zinc-900 dark:text-white mt-0.5">
+                  09:00 — 21:00
+                </p>
+              </div>
+            </div>
+
+            <!-- Social Links Slots: Telegram & Instagram -->
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a id="contact-telegram-link" href="https://t.me" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-gold-500/40 bg-gold-500/10 hover:bg-gold-500 hover:text-obsidian-950 text-gold-600 dark:text-gold-400 text-xs font-bold uppercase tracking-wider transition">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.17c.73-.27 1.36.17 1.12 1.28l-2.72 12.81c-.19.91-.74 1.13-1.5.71l-4.14-3.05-2 1.93c-.22.22-.41.41-.83.41z" />
+                </svg>
+                <span>Telegram</span>
+              </a>
+
+              <a id="contact-instagram-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-gold-500/40 bg-gold-500/10 hover:bg-gold-500 hover:text-obsidian-950 text-gold-600 dark:text-gold-400 text-xs font-bold uppercase tracking-wider transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+                <span>Instagram</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-zinc-200 dark:border-zinc-800 text-xs text-zinc-500 dark:text-zinc-400">
+            <span class="text-gold-500 font-semibold">AUREUM BARBER STUDIO</span> — <span data-i18n="footer_slogan">LOOK SHARP. FEEL CONFIDENT.</span>
+          </div>
+        </div>
+
+        <!-- Embedded Google Map: Andijon, Xo'jaobod -->
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-gold-500/35 shadow-gold min-h-[340px] sm:min-h-[420px] bg-obsidian-900">
+          <iframe
+            title="Andijon shahri, Xo‘jaobod tumani, 152-uy Google Maps"
+            src="https://www.google.com/maps?q=Xo%27jaobod+tumani,+Andijon+viloyati,+Uzbekistan&output=embed"
+            class="w-full h-full min-h-[340px] sm:min-h-[420px] border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 12. FOOTER                                                            -->
+  <!-- ===================================================================== -->
+  <footer class="bg-obsidian-950 text-zinc-300 border-t border-gold-500/25 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-display text-base font-bold tracking-[0.16em] text-white">
+          AUREUM <span class="text-gold-400">BARBER STUDIO</span>
+        </p>
+        <p class="text-xs text-zinc-400 mt-1">
+          Andijon shahri, Xo‘jaobod tumani, 152-uy • LOOK SHARP. FEEL CONFIDENT.
+        </p>
+      </div>
+      <div class="text-xs text-zinc-500">
+        &copy; <span id="footer-year">2026</span> AUREUM BARBER STUDIO. <span data-i18n="rights_reserved">Barcha huquqlar himoyalangan.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 13. FLOATING TELEGRAM & WHATSAPP QUICK CONTACT BUTTONS                -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-5 left-5 z-40 flex flex-col gap-2.5">
+    <a
+      id="floating-telegram"
+      href="https://t.me"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Telegram"
+      class="w-12 h-12 rounded-2xl bg-obsidian-900/95 border border-gold-500/60 text-gold-400 hover:bg-gold-500 hover:text-obsidian-950 flex items-center justify-center shadow-gold transition"
+    >
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.17c.73-.27 1.36.17 1.12 1.28l-2.72 12.81c-.19.91-.74 1.13-1.5.71l-4.14-3.05-2 1.93c-.22.22-.41.41-.83.41z" />
+      </svg>
+    </a>
+
+    <a
+      id="floating-whatsapp"
+      href="https://wa.me/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="WhatsApp"
+      class="w-12 h-12 rounded-2xl bg-obsidian-900/95 border border-gold-500/60 text-gold-400 hover:bg-gold-500 hover:text-obsidian-950 flex items-center justify-center shadow-gold transition"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
+      </svg>
+    </a>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 14. INSTANT SITE-WIDE SEARCH MODAL                                    -->
+  <!-- ===================================================================== -->
+  <div id="search-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 px-4 bg-obsidian-950/80 backdrop-blur-md">
+    <div class="w-full max-w-2xl rounded-3xl border border-gold-500/40 bg-white dark:bg-obsidian-900 shadow-gold-lg overflow-hidden">
+      <div class="flex items-center gap-3 px-5 py-4 border-b border-zinc-200 dark:border-zinc-800">
+        <svg class="w-5 h-5 text-gold-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          id="global-search-input"
+          type="text"
+          data-i18n-placeholder="global_search_ph"
+          placeholder="Turmaklar, xizmatlar yoki bo‘limlarni qidiring..."
+          class="w-full bg-transparent text-sm sm:text-base focus:outline-none text-zinc-900 dark:text-white"
+        />
+        <button id="close-search-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-obsidian-850 text-zinc-600 dark:text-zinc-300 hover:text-gold-500 cursor-pointer">
+          ESC
+        </button>
+      </div>
+      <div id="global-search-results" class="max-h-96 overflow-y-auto p-4 space-y-2 text-sm">
+        <!-- Search matches rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 15. GALLERY LIGHTBOX MODAL                                            -->
+  <!-- ===================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian-950/90 backdrop-blur-md">
+    <button id="close-lightbox-btn" type="button" aria-label="Close Lightbox" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-obsidian-900 border border-gold-500/50 text-gold-400 hover:bg-gold-500 hover:text-obsidian-950 flex items-center justify-center text-xl font-bold transition cursor-pointer">
+      &times;
+    </button>
+    <button id="prev-lightbox-btn" type="button" aria-label="Previous Image" class="hidden sm:flex fixed left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-obsidian-900/90 border border-gold-500/40 text-gold-400 hover:border-gold-400 items-center justify-center text-xl cursor-pointer">
+      &#8249;
+    </button>
+    <button id="next-lightbox-btn" type="button" aria-label="Next Image" class="hidden sm:flex fixed right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-obsidian-900/90 border border-gold-500/40 text-gold-400 hover:border-gold-400 items-center justify-center text-xl cursor-pointer">
+      &#8250;
+    </button>
+
+    <div class="max-w-4xl w-full rounded-3xl overflow-hidden border border-gold-500/40 bg-obsidian-950 shadow-gold-lg">
+      <div class="max-h-[75vh] flex items-center justify-center bg-black">
+        <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain" />
+      </div>
+      <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-zinc-800">
+        <div>
+          <span id="lightbox-cat" class="text-[11px] uppercase tracking-widest text-gold-400 font-semibold"></span>
+          <h4 id="lightbox-title" class="text-base font-bold text-white mt-0.5"></h4>
+        </div>
+        <div class="flex sm:hidden gap-2">
+          <button id="mob-prev-lightbox" type="button" class="px-4 py-1.5 rounded-lg border border-gold-500/40 text-gold-400 text-xs">Prev</button>
+          <button id="mob-next-lightbox" type="button" class="px-4 py-1.5 rounded-lg border border-gold-500/40 text-gold-400 text-xs">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 16. ADMIN PANEL MODAL (LOGIN PROTECTED + FULL MANAGEMENT)            -->
+  <!-- ===================================================================== -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian-950/85 backdrop-blur-md overflow-y-auto">
+    <div class="w-full max-w-6xl my-auto rounded-3xl border border-gold-500/45 bg-white dark:bg-obsidian-950 shadow-gold-lg overflow-hidden">
+
+      <!-- Admin Top Bar -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-stone-50 dark:bg-obsidian-900">
+        <div class="flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-gold-500"></span>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-zinc-900 dark:text-white" data-i18n="admin_panel_title">
+            Administrator Paneli
+          </h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="admin-logout-btn" type="button" class="hidden px-3 py-1.5 rounded-xl border border-red-500/40 text-red-500 hover:bg-red-500/10 text-xs font-semibold cursor-pointer" data-i18n="btn_logout">
+            Chiqish
+          </button>
+          <button id="close-admin-btn" type="button" aria-label="Close Admin Panel" class="w-9 h-9 rounded-xl border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-gold-500 hover:text-gold-500 flex items-center justify-center text-lg font-bold cursor-pointer">
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP A: Admin Login Screen -->
+      <div id="admin-login-view" class="p-6 sm:p-12 max-w-md mx-auto">
+        <div class="text-center mb-6">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-500 mb-3">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0110 0v4" />
+            </svg>
+          </div>
+          <h4 class="font-display text-2xl font-bold text-zinc-900 dark:text-white" data-i18n="admin_login_heading">Admin Kirish</h4>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1" data-i18n="admin_login_hint">
+            Sinov ma’lumotlari: Login: <strong>admin</strong> | Parol: <strong>admin123</strong>
+          </p>
+        </div>
+
+        <form id="admin-login-form" class="space-y-4">
+          <div>
+            <label for="admin-user-input" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 mb-1" data-i18n="lbl_login">Login</label>
+            <input id="admin-user-input" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-stone-50 dark:bg-obsidian-900 text-sm focus:outline-none focus:border-gold-500" />
+          </div>
+          <div>
+            <label for="admin-pass-input" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 mb-1" data-i18n="lbl_password">Parol</label>
+            <input id="admin-pass-input" type="password" required class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-stone-50 dark:bg-obsidian-900 text-sm focus:outline-none focus:border-gold-500" />
+          </div>
+          <p id="admin-login-error" class="hidden text-xs text-red-500 font-medium"></p>
+          <button type="submit" class="btn-gold w-full py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer" data-i18n="btn_login">
+            Kirish
+          </button>
+        </form>
+      </div>
+
+      <!-- STEP B: Authenticated Admin Workspace -->
+      <div id="admin-dashboard-view" class="hidden p-4 sm:p-6 max-h-[82vh] overflow-y-auto space-y-6">
+
+        <!-- Admin Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 pb-3 border-b border-zinc-200 dark:border-zinc-800">
+          <button type="button" data-admin-tab="bookings" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-gold-500 text-obsidian-950 cursor-pointer" data-i18n="adm_tab_bookings">
+            Navbatlar
+          </button>
+          <button type="button" data-admin-tab="services" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-zinc-100 dark:bg-obsidian-900 text-zinc-700 dark:text-zinc-300 hover:text-gold-500 cursor-pointer" data-i18n="adm_tab_services">
+            Xizmatlar & Narxlar
+          </button>
+          <button type="button" data-admin-tab="haircuts" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-zinc-100 dark:bg-obsidian-900 text-zinc-700 dark:text-zinc-300 hover:text-gold-500 cursor-pointer" data-i18n="adm_tab_haircuts">
+            Turmaklar
+          </button>
+          <button type="button" data-admin-tab="barbers" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-zinc-100 dark:bg-obsidian-900 text-zinc-700 dark:text-zinc-300 hover:text-gold-500 cursor-pointer" data-i18n="adm_tab_barbers">
+            Barber Ustalar
+          </button>
+          <button type="button" data-admin-tab="gallery" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-zinc-100 dark:bg-obsidian-900 text-zinc-700 dark:text-zinc-300 hover:text-gold-500 cursor-pointer" data-i18n="adm_tab_gallery">
+            Galereya
+          </button>
+          <button type="button" data-admin-tab="reviews" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-zinc-100 dark:bg-obsidian-900 text-zinc-700 dark:text-zinc-300 hover:text-gold-500 cursor-pointer" data-i18n="adm_tab_reviews">
+            Mijozlar Fikri
+          </button>
+          <button type="button" data-admin-tab="settings" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-zinc-100 dark:bg-obsidian-900 text-zinc-700 dark:text-zinc-300 hover:text-gold-500 cursor-pointer" data-i18n="adm_tab_settings">
+            Aloqa & Xavfsizlik
+          </button>
+        </div>
+
+        <!-- TAB 1: BOOKINGS MANAGEMENT -->
+        <div id="admin-pane-bookings" class="admin-pane space-y-4">
+          <h4 class="font-display text-lg font-bold" data-i18n="adm_bookings_heading">Mijozlar Navbatlari</h4>
+          <div id="admin-bookings-list" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 2: SERVICES & PRICES MANAGEMENT -->
+        <div id="admin-pane-services" class="admin-pane hidden space-y-6">
+          <form id="admin-add-service-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 rounded-2xl border border-gold-500/30 bg-stone-50 dark:bg-obsidian-900">
+            <input id="new-srv-uz" type="text" required placeholder="Xizmat nomi (UZ)" class="px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-sm" />
+            <input id="new-srv-ru" type="text" required placeholder="Название услуги (RU)" class="px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-sm" />
+            <input id="new-srv-en" type="text" required placeholder="Service Name (EN)" class="px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-sm" />
+            <div class="flex gap-2">
+              <input id="new-srv-price" type="text" placeholder="Narx (ixtiyoriy)" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-sm" />
+              <button type="submit" class="btn-gold px-4 py-2.5 rounded-xl text-xs font-bold uppercase shrink-0 cursor-pointer">+</button>
+            </div>
+          </form>
+
+          <div id="admin-services-list" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 3: HAIRCUTS MANAGEMENT (15 + CUSTOM / EDIT PRICE / TOGGLE) -->
+        <div id="admin-pane-haircuts" class="admin-pane hidden space-y-5">
+          <form id="admin-add-haircut-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 rounded-2xl border border-gold-500/30 bg-stone-50 dark:bg-obsidian-900">
+            <input id="new-hc-name" type="text" required placeholder="Turmak nomi (masalan: Burst Fade)" class="px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-sm" />
+            <input id="new-hc-desc" type="text" required placeholder="Qisqacha tavsif" class="px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-sm" />
+            <input id="new-hc-price" type="text" placeholder="Narx (ixtiyoriy)" class="px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-sm" />
+            <button type="submit" class="btn-gold px-4 py-2.5 rounded-xl text-xs font-bold uppercase cursor-pointer" data-i18n="btn_add_haircut">Turmak qo‘shish</button>
+          </form>
+          <div id="admin-haircuts-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- TAB 4: BARBER MASTERS MANAGEMENT -->
+        <div id="admin-pane-barbers" class="admin-pane hidden space-y-6">
+          <form id="admin-add-barber-form" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-5 rounded-2xl border border-gold-500/30 bg-stone-50 dark:bg-obsidian-900">
+            <div>
+              <label class="block text-xs font-semibold mb-1" data-i18n="adm_barber_name">Usta ismi *</label>
+              <input id="barber-name-input" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" data-i18n="adm_barber_spec">Mutaxassisligi *</label>
+              <input id="barber-spec-input" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" data-i18n="adm_barber_exp">Ish tajribasi *</label>
+              <input id="barber-exp-input" type="text" required placeholder="e.g. 5 yil" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" data-i18n="adm_barber_best">Yaxshi bajaradigan turmaklari *</label>
+              <input id="barber-best-input" type="text" required placeholder="Skin Fade, Pompadour..." class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" data-i18n="adm_barber_photo">Usta rasmi (fayl yoki URL)</label>
+              <input id="barber-photo-file" type="file" accept="image/*" class="block w-full text-xs mb-1.5" />
+              <input id="barber-photo-url" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" data-i18n="adm_barber_portfolio">Portfolio rasmlari (bir nechta tanlash mumkin)</label>
+              <input id="barber-portfolio-files" type="file" accept="image/*" multiple class="block w-full text-xs" />
+            </div>
+            <div class="md:col-span-2 lg:col-span-3">
+              <button type="submit" class="btn-gold px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer" data-i18n="btn_save_barber">
+                Ustani saqlash
+              </button>
+            </div>
+          </form>
+
+          <div id="admin-barbers-list" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 5: GALLERY UPLOAD & MANAGEMENT -->
+        <div id="admin-pane-gallery" class="admin-pane hidden space-y-6">
+          <form id="admin-add-gallery-form" class="grid grid-cols-1 md:grid-cols-4 gap-3 p-4 rounded-2xl border border-gold-500/30 bg-stone-50 dark:bg-obsidian-900">
+            <select id="gallery-cat-select" class="px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-sm">
+              <option value="interior">Barber shop interyeri</option>
+              <option value="cutting">Soch olish jarayoni</option>
+              <option value="before_after">Oldin va keyin natijalari</option>
+              <option value="styles">Zamonaviy soch turmaklari</option>
+              <option value="tools">Barber asboblari</option>
+              <option value="barbers_work">Ustalar faoliyati</option>
+            </select>
+            <input id="gallery-title-input" type="text" required placeholder="Rasm sarlavhasi" class="px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-sm" />
+            <div>
+              <input id="gallery-file-input" type="file" accept="image/*" class="block w-full text-xs mb-1" />
+              <input id="gallery-url-input" type="url" placeholder="Yoki rasm URL manzili" class="w-full px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-xs" />
+            </div>
+            <button type="submit" class="btn-gold px-4 py-2.5 rounded-xl text-xs font-bold uppercase cursor-pointer" data-i18n="btn_upload_gallery">
+              Yuklash
+            </button>
+          </form>
+
+          <div id="admin-gallery-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- TAB 6: REVIEWS MODERATION -->
+        <div id="admin-pane-reviews" class="admin-pane hidden space-y-3">
+          <h4 class="font-display text-lg font-bold" data-i18n="adm_reviews_heading">Mijozlar Fikrlarini Boshqarish</h4>
+          <div id="admin-reviews-list" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 7: CONTACT INFO & ADMIN CREDENTIALS -->
+        <div id="admin-pane-settings" class="admin-pane hidden space-y-6">
+          <form id="admin-contact-form" class="grid grid-cols-1 md:grid-cols-2 gap-4 p-5 rounded-2xl border border-gold-500/30 bg-stone-50 dark:bg-obsidian-900">
+            <div>
+              <label class="block text-xs font-semibold mb-1" data-i18n="lbl_phone_slot">Telefon raqami</label>
+              <input id="cfg-phone" type="text" placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" data-i18n="lbl_hours">Ish vaqti</label>
+              <input id="cfg-hours" type="text" placeholder="09:00 — 21:00" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Telegram URL</label>
+              <input id="cfg-telegram" type="text" placeholder="https://t.me/username" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Instagram URL</label>
+              <input id="cfg-instagram" type="text" placeholder="https://instagram.com/username" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-sm" />
+            </div>
+            <div class="md:col-span-2">
+              <button type="submit" class="btn-gold px-6 py-2.5 rounded-xl text-xs font-bold uppercase cursor-pointer" data-i18n="btn_save_settings">
+                Aloqa ma’lumotlarini saqlash
+              </button>
+            </div>
+          </form>
+
+          <form id="admin-credentials-form" class="grid grid-cols-1 md:grid-cols-3 gap-4 p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-stone-50 dark:bg-obsidian-900">
+            <div>
+              <label class="block text-xs font-semibold mb-1" data-i18n="lbl_new_login">Yangi Admin Login</label>
+              <input id="cfg-admin-user" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" data-i18n="lbl_new_pass">Yangi Admin Parol</label>
+              <input id="cfg-admin-pass" type="password" required class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-sm" />
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full px-5 py-2.5 rounded-xl border border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-obsidian-950 text-xs font-bold uppercase transition cursor-pointer" data-i18n="btn_update_creds">
+                Login va parolni yangilash
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 17. APPLICATION JAVASCRIPT                                            -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ------------------------------------------------------------------- */
+      /* STORAGE KEYS & STATE INITIALIZATION                                 */
+      /* ------------------------------------------------------------------- */
+      const STORAGE_KEYS = {
+        LANG: "aureum_barber_lang_v1",
+        THEME: "aureum_barber_theme_v1",
+        SERVICES: "aureum_barber_services_v1",
+        HAIRCUTS: "aureum_barber_haircuts_v1",
+        BOOKINGS: "aureum_barber_bookings_v1",
+        BARBERS: "aureum_barber_masters_v1",
+        GALLERY: "aureum_barber_gallery_v1",
+        REVIEWS: "aureum_barber_reviews_v1",
+        SETTINGS: "aureum_barber_settings_v1",
+        AUTH: "aureum_barber_admin_auth_v1"
+      };
+
+      const TIME_SLOTS = [
+        "09:00", "10:00", "11:00", "12:00",
+        "13:00", "14:00", "15:00", "16:00",
+        "17:00", "18:00", "19:00", "20:00"
+      ];
+
+      // Required 8 Services (price is intentionally blank/editable until Admin sets it)
+      const DEFAULT_SERVICES = [
+        {
+          id: "srv-1",
+          uz: "Erkaklar sochini olish",
+          ru: "Мужская стрижка",
+          en: "Men's Haircut",
+          desc_uz: "Aniq shakl va individual yondashuv bilan klassik hamda zamonaviy soch olish.",
+          desc_ru: "Классическая и современная мужская стрижка с точной формой и индивидуальным подходом.",
+          desc_en: "Precision classic and modern men's haircut tailored to your head shape and style.",
+          price: ""
+        },
+        {
+          id: "srv-2",
+          uz: "Fade haircut",
+          ru: "Фейд стрижка",
+          en: "Fade Haircut",
+          desc_uz: "Silliq o‘tuvchi gradatsiya bilan yuqori aniqlikdagi fade uslubi.",
+          desc_ru: "Стрижка фейд с плавным переходом длины и аккуратной окантовкой.",
+          desc_en: "Seamless gradient transition with crisp neckline and temple detailing.",
+          price: ""
+        },
+        {
+          id: "srv-3",
+          uz: "Soqol olish va shakllantirish",
+          ru: "Бритьё и моделирование бороды",
+          en: "Beard Trim & Shaping",
+          desc_uz: "Soqol chiziqlarini aniq belgilash, shakllantirish va issiq sochiq muolajasi.",
+          desc_ru: "Точное моделирование контура бороды, стрижка и расслабляющий горячий компресс.",
+          desc_en: "Sharp beard contouring, sculpting, and hot-towel finishing.",
+          price: ""
+        },
+        {
+          id: "srv-4",
+          uz: "Soqol va mo‘ylov parvarishi",
+          ru: "Уход за бородой и усами",
+          en: "Beard & Mustache Care",
+          desc_uz: "Tabiiy moylar va balzamlar yordamida soqol hamda mo‘ylovni yumshatish va parvarishlash.",
+          desc_ru: "Питание и смягчение бороды и усов с использованием профессиональных масел и бальзамов.",
+          desc_en: "Nourishing conditioning and grooming for beards and mustaches using quality oils.",
+          price: ""
+        },
+        {
+          id: "srv-5",
+          uz: "Soch yuvish",
+          ru: "Мытьё головы",
+          en: "Hair Wash",
+          desc_uz: "Professional shampun va bosh terisi yengil massaji bilan tetiklantiruvchi soch yuvish.",
+          desc_ru: "Освежающее мытьё головы профессиональными средствами с лёгким массажем.",
+          desc_en: "Refreshing hair cleanse with salon shampoo and relaxing scalp massage.",
+          price: ""
+        },
+        {
+          id: "srv-6",
+          uz: "Styling va soch turmaklash",
+          ru: "Стайлинг и укладка волос",
+          en: "Styling & Hair Finishing",
+          desc_uz: "Tadbir yoki kundalik ko‘rinish uchun sochlarni professional vositalarda turmaklash.",
+          desc_ru: "Укладка волос профессиональным стайлингом для повседневного или особого образа.",
+          desc_en: "Clean finish and hold using matte clay, pomade, or tonic for your day or event.",
+          price: ""
+        },
+        {
+          id: "srv-7",
+          uz: "Bolalar sochini olish",
+          ru: "Детская стрижка",
+          en: "Kids Haircut",
+          desc_uz: "Yosh mijozlar uchun sabr, e’tibor va qulay muhitda ozoda soch olish.",
+          desc_ru: "Аккуратная стрижка для юных гостей в спокойной и дружелюбной атмосфере.",
+          desc_en: "Patient, neat haircut for young clients in a calm and welcoming chair.",
+          price: ""
+        },
+        {
+          id: "srv-8",
+          uz: "VIP kompleks xizmat",
+          ru: "VIP комплекс",
+          en: "VIP Complex Service",
+          desc_uz: "Soch turmagi, soqol parvarishi, soch yuvish va yakuniy stylingni o‘z ichiga olgan to‘liq paket.",
+          desc_ru: "Полный комплекс: стрижка, уход за бородой, мытьё головы и финальный стайлинг.",
+          desc_en: "Complete grooming session combining haircut, beard care, hair wash, and styling.",
+          price: ""
+        }
+      ];
+
+      // Curated verified photographic URLs for haircuts & gallery (with procedural SVG fallback)
+      const PHOTO_POOL = {
+        fade1: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80",
+        fade2: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80",
+        fade3: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=80",
+        classic1: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80",
+        classic2: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80",
+        tools: "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=800&q=80",
+        interior: "https://images.unsplash.com/photo-1635273051937-a0d137332aa3?auto=format&fit=crop&w=800&q=80",
+        beard: "https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=800&q=80"
+      };
+
+      // All 15 Required Haircuts (price is intentionally blank/editable until Admin sets it)
+      const DEFAULT_HAIRCUTS = [
+        { id: "hc-1", name: "Low Fade", photo: PHOTO_POOL.fade1, price: "", active: true,
+          desc: { uz: "Quloq va bo‘yin pastidan silliq boshlanuvchi nafis fade.", ru: "Плавный фейд от линии ушей и шеи.", en: "Smooth low gradient starting near the ear and neckline." } },
+        { id: "hc-2", name: "Mid Fade", photo: PHOTO_POOL.fade2, price: "", active: true,
+          desc: { uz: "Chakka o‘rtasida muvozanatli o‘tuvchi zamonaviy uslub.", ru: "Сбалансированный переход на средней высоте висков.", en: "Balanced transition at mid-temple height for clean contrast." } },
+        { id: "hc-3", name: "High Fade", photo: PHOTO_POOL.fade3, price: "", active: true,
+          desc: { uz: "Yuqori kontrastli va dadil ko‘rinish beruvchi fade turmagi.", ru: "Высокий контрастный фейд для выразительного силуэта.", en: "High-contrast fade that emphasizes top volume and structure." } },
+        { id: "hc-4", name: "Skin Fade", photo: PHOTO_POOL.fade1, price: "", active: true,
+          desc: { uz: "Teri darajasigacha nolga tushirilgan keskin va toza fade.", ru: "Чистый фейд с переходом в ноль у кожи.", en: "Zero-gap blend down to the skin for maximum sharpness." } },
+        { id: "hc-5", name: "Taper Fade", photo: PHOTO_POOL.classic1, price: "", active: true,
+          desc: { uz: "Faqat chakka va ensa qismida yumshoq qisqaruvchi klassik taper.", ru: "Аккуратная тушёвка только на висках и затылке.", en: "Subtle tapering around temples and nape while keeping length." } },
+        { id: "hc-6", name: "Buzz Cut", photo: PHOTO_POOL.fade3, price: "", active: true,
+          desc: { uz: "Bir xil uzunlikdagi qisqa, amaliy va erkakona turmak.", ru: "Короткая равномерная стрижка в минималистичном стиле.", en: "Clean, uniform short crop with low-maintenance confidence." } },
+        { id: "hc-7", name: "French Crop", photo: PHOTO_POOL.fade2, price: "", active: true,
+          desc: { uz: "Qisqa yonlar va oldinda tekis/yengil kokilli zamonaviy crop.", ru: "Короткие бока и аккуратная чёлка в стиле French Crop.", en: "Short sides paired with a neat, structured fringe." } },
+        { id: "hc-8", name: "Textured Crop", photo: PHOTO_POOL.fade1, price: "", active: true,
+          desc: { uz: "Tepada tabiiy tekstura va harakat beruvchi dolzarb turmak.", ru: "Текстурированный верх с естественным объёмом.", en: "Choppy, layered top texture for modern movement." } },
+        { id: "hc-9", name: "Pompadour", photo: PHOTO_POOL.classic2, price: "", active: true,
+          desc: { uz: "Old qismda hajmli ko‘tarilgan hashamatli klassik turmak.", ru: "Объёмная укладка с приподнятым верхом в духе классики.", en: "Voluminous front sweep with timeless barber elegance." } },
+        { id: "hc-10", name: "Quiff", photo: PHOTO_POOL.classic1, price: "", active: true,
+          desc: { uz: "Oldingi qismi ko‘tarilgan, zamonaviy va universal uslub.", ru: "Укладка с приподнятой передней частью на каждый день.", en: "Swept-up front volume blending classic and modern lines." } },
+        { id: "hc-11", name: "Undercut", photo: PHOTO_POOL.fade2, price: "", active: true,
+          desc: { uz: "Uzun tepa qism va aniq ajratilgan qisqa yonlar kontrastı.", ru: "Контраст длинного верха и коротко выбритых боков.", en: "Disconnected longer top over cleanly cropped sides." } },
+        { id: "hc-12", name: "Classic Haircut", photo: PHOTO_POOL.classic2, price: "", active: true,
+          desc: { uz: "Har qanday muhitga mos keladigan pokiza va an’anaviy kesim.", ru: "Традиционная аккуратная стрижка для любого случая.", en: "Timeless scissor-and-comb cut suited for any occasion." } },
+        { id: "hc-13", name: "Slick Back", photo: PHOTO_POOL.beard, price: "", active: true,
+          desc: { uz: "Orqaga silliq taralgan nafis va intizomli ko‘rinish.", ru: "Гладкая укладка назад для строгого и стильного образа.", en: "Smoothly combed-back finish for a sleek silhouette." } },
+        { id: "hc-14", name: "Modern Mullet", photo: PHOTO_POOL.fade3, price: "", active: true,
+          desc: { uz: "Zamonaviy talqindagi qisqa yonlar va uzaytirilgan orqa qism.", ru: "Современный маллет с удлинённой зоной сзади.", en: "Contemporary take with shorter sides and longer back flow." } },
+        { id: "hc-15", name: "Curly Haircut", photo: PHOTO_POOL.beard, price: "", active: true,
+          desc: { uz: "Jinglelak sochlar shaklini ta’kidlovchi maxsus kesim va parvarish.", ru: "Стрижка, подчёркивающая естественную форму кудрей.", en: "Tailored cut designed to shape and define natural curls." } }
+      ];
+
+      // Visual Gallery covering all 6 required categories
+      const DEFAULT_GALLERY = [
+        { id: "gal-1", category: "interior", photo: PHOTO_POOL.interior, title: { uz: "Barber shop interyeri", ru: "Интерьер барбершопа", en: "Barber Shop Interior" } },
+        { id: "gal-2", category: "cutting", photo: PHOTO_POOL.classic1, title: { uz: "Soch olish jarayoni", ru: "Процесс стрижки", en: "Hair Cutting Process" } },
+        { id: "gal-3", category: "before_after", photo: PHOTO_POOL.fade1, title: { uz: "Oldin va keyin natijasi", ru: "Результат до и после", en: "Before & After Result" } },
+        { id: "gal-4", category: "styles", photo: PHOTO_POOL.fade2, title: { uz: "Zamonaviy soch turmagi", ru: "Современная стрижка", en: "Modern Hairstyle" } },
+        { id: "gal-5", category: "tools", photo: PHOTO_POOL.tools, title: { uz: "Professional barber asboblari", ru: "Инструменты барбера", en: "Barber Tools" } },
+        { id: "gal-6", category: "barbers_work", photo: PHOTO_POOL.beard, title: { uz: "Ustalar faoliyati", ru: "Работа мастеров", en: "Barbers in Action" } }
+      ];
+
+      const DEFAULT_SETTINGS = {
+        phone: "",
+        telegram: "https://t.me",
+        instagram: "https://instagram.com",
+        hours: "09:00 — 21:00"
+      };
+
+      const DEFAULT_AUTH = {
+        user: "admin",
+        pass: "admin123"
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed !== null && parsed !== undefined ? parsed : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          showToast("Storage error / Xotira xatoligi", "error");
+        }
+      }
+
+      // Live Application State
+      let currentLang = localStorage.getItem(STORAGE_KEYS.LANG) || "uz";
+      let services = loadJSON(STORAGE_KEYS.SERVICES, DEFAULT_SERVICES);
+      let haircuts = loadJSON(STORAGE_KEYS.HAIRCUTS, DEFAULT_HAIRCUTS);
+      let bookings = loadJSON(STORAGE_KEYS.BOOKINGS, []);
+      let barbers = loadJSON(STORAGE_KEYS.BARBERS, []); // Strictly empty until real data entered
+      let galleryItems = loadJSON(STORAGE_KEYS.GALLERY, DEFAULT_GALLERY);
+      let reviews = loadJSON(STORAGE_KEYS.REVIEWS, []); // Strictly empty until real reviews submitted
+      let settings = { ...DEFAULT_SETTINGS, ...loadJSON(STORAGE_KEYS.SETTINGS, DEFAULT_SETTINGS) };
+      let adminCreds = { ...DEFAULT_AUTH, ...loadJSON(STORAGE_KEYS.AUTH, DEFAULT_AUTH) };
+      let isAdminLoggedIn = false;
+      let activeGalleryCat = "all";
+      let lightboxIndex = 0;
+
+      /* ------------------------------------------------------------------- */
+      /* TRILINGUAL TRANSLATION DICTIONARY (UZ | RU | EN)                     */
+      /* ------------------------------------------------------------------- */
+      const I18N = {
+        uz: {
+          nav_home: "Bosh sahifa",
+          nav_haircuts: "Turmaklar",
+          nav_services: "Xizmatlar",
+          nav_booking: "Navbat",
+          nav_barbers: "Ustalar",
+          nav_gallery: "Galereya",
+          nav_reviews: "Fikrlar",
+          nav_contact: "Manzil",
+          admin_btn: "Admin",
+          admin_panel_title: "Administrator Paneli",
+          hero_badge: "LOOK SHARP. FEEL CONFIDENT.",
+          hero_motto: "Har bir soch turmagi — o‘ziga xos uslub!",
+          hero_desc: "Hashamatli muhit, aniqlik bilan bajariladigan zamonaviy fade va klassik turmaklar, professional ustalar va qulay onlayn navbat tizimi.",
+          cta_book: "Hoziroq yozilish",
+          cta_services: "Xizmatlarimiz",
+          cta_about: "Biz haqimizda",
+          stat_styles: "Soch turmaklari",
+          stat_services: "Asosiy xizmatlar",
+          stat_langs: "Til qo‘llab-quvvatlovi",
+          hero_img_caption: "Har bir detalda aniqlik va zamonaviy erkaklar uslubi",
+          haircuts_kicker: "15 SOCH TURMAGI",
+          haircuts_title: "Soch Turmaklari Galereyasi",
+          haircuts_subtitle: "O‘zingizga mos uslubni tanlang va onlayn navbatga yoziling. Narxlar administrator tomonidan tahrirlanadi.",
+          haircut_search_ph: "Turmak nomini qidiring...",
+          btn_select_style: "Shu turmakni tanlash",
+          price_unassigned: "Narx belgilanmagan",
+          services_kicker: "PROFESSIONAL XIZMATLAR",
+          services_title: "Xizmatlarimiz",
+          services_subtitle: "Har bir xizmat uchun narx maydoni belgilangan. Haqiqiy narxlarni Admin panel orqali kiriting yoki o‘zgartiring.",
+          booking_kicker: "ONLAYN NAVBAT",
+          booking_title: "Onlayn Navbatga Yozilish",
+          booking_subtitle: "Qulay sana va vaqtni tanlang. Bir usta uchun bir xil vaqtga ikki mijoz yozilishining oldi olinadi.",
+          lbl_name: "Ismingiz *",
+          ph_name: "Ismingizni kiriting",
+          lbl_phone: "Telefon raqami *",
+          ph_phone: "+998 (90) 000-00-00",
+          lbl_service: "Tanlangan xizmat *",
+          lbl_barber: "Barber ustasi *",
+          lbl_haircut: "Soch turmagi (ixtiyoriy)",
+          lbl_date: "Sana *",
+          lbl_time: "Vaqt oralig‘ini tanlang *",
+          btn_book_submit: "Navbatga yozilish",
+          any_barber: "Istalgan usta",
+          no_haircut_option: "Tanlanmagan",
+          slot_booked_label: "Band",
+          slot_available_hint: "Bo‘sh vaqtni tanlang. Band qilingan vaqtlar bloklangan.",
+          barbers_kicker: "USTALAR PROFILLARI",
+          barbers_title: "Barber Ustalar",
+          barbers_subtitle: "Haqiqiy ma’lumotlar kiritilmaguncha soxta ism va tajriba yozilmaydi.",
+          btn_add_barber_admin: "Usta qo‘shish (Admin)",
+          barbers_empty_title: "Hozircha barber ustalar ma’lumotlari kiritilmagan",
+          barbers_empty_desc: "Soxta ism yoki tajriba ko‘rsatilmaydi. Haqiqiy usta profilini qo‘shish uchun Administrator panelidan foydalaning.",
+          lbl_specialty: "Mutaxassisligi",
+          lbl_experience: "Ish tajribasi",
+          lbl_best_cuts: "Yaxshi bajaradigan turmaklari",
+          lbl_portfolio: "Portfolio",
+          gallery_kicker: "VIZUAL GALEREYA",
+          gallery_title: "Galereya",
+          cat_all: "Barchasi",
+          cat_interior: "Barber shop interyeri",
+          cat_cutting: "Soch olish jarayoni",
+          cat_before_after: "Oldin va keyin natijalari",
+          cat_styles: "Zamonaviy soch turmaklari",
+          cat_tools: "Barber asboblari",
+          cat_barbers_work: "Ustalar faoliyati",
+          reviews_kicker: "MIJOZLAR FIKRI",
+          reviews_title: "Mijozlar Fikri",
+          reviews_subtitle: "Haqiqiy mijoz fikrlari bo‘lmasa, namunaviy fikrlar haqiqiy deb ko‘rsatilmaydi.",
+          review_form_title: "Fikr qoldirish",
+          lbl_rating: "Baholash (1–5 yulduz) *",
+          lbl_reviewer_name: "Ismingiz *",
+          ph_reviewer_name: "Ismingizni kiriting",
+          lbl_review_text: "Fikringiz *",
+          ph_review_text: "Xizmat haqida haqiqiy fikringizni yozing...",
+          lbl_review_photo: "Rasm qo‘shish (ixtiyoriy)",
+          btn_submit_review: "Fikrni yuborish",
+          reviews_empty_title: "Hozircha mijozlar fikrlari mavjud emas",
+          reviews_empty_desc: "Namunaviy fikrlar ko‘rsatilmaydi. Birinchi bo‘lib o‘z fikringizni chap formadagi maydon orqali yuboring.",
+          contact_kicker: "MANZIL VA ALOQA",
+          contact_title: "Manzil va Aloqa",
+          lbl_address: "Manzil",
+          lbl_phone_slot: "Telefon raqami",
+          not_set_yet: "Admin panelda kiritiladi",
+          lbl_hours: "Ish vaqti",
+          footer_slogan: "LOOK SHARP. FEEL CONFIDENT.",
+          rights_reserved: "Barcha huquqlar himoyalangan.",
+          global_search_ph: "Turmaklar, xizmatlar yoki bo‘limlarni qidiring...",
+          admin_login_heading: "Admin Kirish",
+          admin_login_hint: "Sinov uchun: Login: <strong>admin</strong> | Parol: <strong>admin123</strong>",
+          lbl_login: "Login",
+          lbl_password: "Parol",
+          btn_login: "Kirish",
+          btn_logout: "Chiqish",
+          adm_tab_bookings: "Navbatlar",
+          adm_tab_services: "Xizmatlar & Narxlar",
+          adm_tab_haircuts: "Turmaklar",
+          adm_tab_barbers: "Barber Ustalar",
+          adm_tab_gallery: "Galereya",
+          adm_tab_reviews: "Mijozlar Fikri",
+          adm_tab_settings: "Aloqa & Xavfsizlik",
+          adm_bookings_heading: "Mijozlar Navbatlari",
+          adm_barber_name: "Usta ismi *",
+          adm_barber_spec: "Mutaxassisligi *",
+          adm_barber_exp: "Ish tajribasi *",
+          adm_barber_best: "Yaxshi bajaradigan turmaklari *",
+          adm_barber_photo: "Usta rasmi (fayl yoki URL)",
+          adm_barber_portfolio: "Portfolio rasmlari",
+          btn_save_barber: "Ustani saqlash",
+          btn_add_haircut: "Turmak qo‘shish",
+          btn_upload_gallery: "Yuklash",
+          adm_reviews_heading: "Mijozlar Fikrlarini Boshqarish",
+          btn_save_settings: "Aloqa ma’lumotlarini saqlash",
+          lbl_new_login: "Yangi Admin Login",
+          lbl_new_pass: "Yangi Admin Parol",
+          btn_update_creds: "Login va parolni yangilash",
+          status_pending: "Kutilmoqda",
+          status_confirmed: "Tasdiqlangan",
+          status_cancelled: "Bekor qilingan",
+          btn_confirm: "Tasdiqlash",
+          btn_cancel: "Bekor qilish",
+          btn_delete: "O‘chirish",
+          btn_save: "Saqlash"
+        },
+        ru: {
+          nav_home: "Главная",
+          nav_haircuts: "Стрижки",
+          nav_services: "Услуги",
+          nav_booking: "Запись",
+          nav_barbers: "Мастера",
+          nav_gallery: "Галерея",
+          nav_reviews: "Отзывы",
+          nav_contact: "Контакты",
+          admin_btn: "Админ",
+          admin_panel_title: "Панель Администратора",
+          hero_badge: "LOOK SHARP. FEEL CONFIDENT.",
+          hero_motto: "Har bir soch turmagi — o‘ziga xos uslub!",
+          hero_desc: "Премиальный барбершоп: точные фейды и классические стрижки, опытные мастера и удобная онлайн-запись.",
+          cta_book: "Записаться сейчас",
+          cta_services: "Наши услуги",
+          cta_about: "О нас",
+          stat_styles: "Видов стрижек",
+          stat_services: "Основных услуг",
+          stat_langs: "Языка интерфейса",
+          hero_img_caption: "Точность в каждой детали и современный мужской стиль",
+          haircuts_kicker: "15 СТИЛЕЙ СТРИЖЕК",
+          haircuts_title: "Галерея Стрижек",
+          haircuts_subtitle: "Выберите подходящий стиль и перейдите к онлайн-записи. Цены настраиваются администратором.",
+          haircut_search_ph: "Поиск стрижки...",
+          btn_select_style: "Выбрать этот стиль",
+          price_unassigned: "Цена не задана",
+          services_kicker: "БАРБЕР И УХОД",
+          services_title: "Наши Услуги",
+          services_subtitle: "Для каждой услуги предусмотрено редактируемое поле цены через панель администратора.",
+          booking_kicker: "ОНЛАЙН ЗАПИСЬ",
+          booking_title: "Онлайн Запись к Барберу",
+          booking_subtitle: "Выберите дату и время. Система предотвращает двойную запись к одному мастеру на одно время.",
+          lbl_name: "Ваше имя *",
+          ph_name: "Введите ваше имя",
+          lbl_phone: "Номер телефона *",
+          ph_phone: "+998 (90) 000-00-00",
+          lbl_service: "Выбранная услуга *",
+          lbl_barber: "Мастер барбер *",
+          lbl_haircut: "Стиль стрижки (необязательно)",
+          lbl_date: "Дата *",
+          lbl_time: "Выберите время *",
+          btn_book_submit: "Записаться",
+          any_barber: "Любой мастер",
+          no_haircut_option: "Не выбрано",
+          slot_booked_label: "Занято",
+          slot_available_hint: "Выберите свободный слот. Занятое время заблокировано.",
+          barbers_kicker: "ПРОФИЛИ МАСТЕРОВ",
+          barbers_title: "Мастера Барбершопа",
+          barbers_subtitle: "Вымышленные имена и стаж не добавляются до ввода реальных данных.",
+          btn_add_barber_admin: "Добавить мастера (Админ)",
+          barbers_empty_title: "Данные о мастерах ещё не внесены",
+          barbers_empty_desc: "Фейковые профили не отображаются. Добавьте реального мастера через панель администратора.",
+          lbl_specialty: "Специализация",
+          lbl_experience: "Опыт работы",
+          lbl_best_cuts: "Коронные стрижки",
+          lbl_portfolio: "Портфолио",
+          gallery_kicker: "ВИЗУАЛЬНАЯ ГАЛЕРЕЯ",
+          gallery_title: "Галерея",
+          cat_all: "Все",
+          cat_interior: "Интерьер барбершопа",
+          cat_cutting: "Процесс стрижки",
+          cat_before_after: "До и после",
+          cat_styles: "Современные стрижки",
+          cat_tools: "Инструменты барбера",
+          cat_barbers_work: "Работа мастеров",
+          reviews_kicker: "ОТЗЫВЫ КЛИЕНТОВ",
+          reviews_title: "Отзывы Клиентов",
+          reviews_subtitle: "При отсутствии реальных отзывов вымышленные примеры не выдаются за настоящие.",
+          review_form_title: "Оставить отзыв",
+          lbl_rating: "Оценка (1–5 звёзд) *",
+          lbl_reviewer_name: "Ваше имя *",
+          ph_reviewer_name: "Ваше имя",
+          lbl_review_text: "Ваш отзыв *",
+          ph_review_text: "Напишите реальный отзыв о посещении...",
+          lbl_review_photo: "Добавить фото (необязательно)",
+          btn_submit_review: "Отправить отзыв",
+          reviews_empty_title: "Отзывов клиентов пока нет",
+          reviews_empty_desc: "Примеры отзывов не подставляются. Оставьте первый реальный отзыв с помощью формы слева.",
+          contact_kicker: "АДРЕС И КОНТАКТЫ",
+          contact_title: "Адрес и Контакты",
+          lbl_address: "Адрес",
+          lbl_phone_slot: "Телефон",
+          not_set_yet: "Указывается в админ-панели",
+          lbl_hours: "Часы работы",
+          footer_slogan: "LOOK SHARP. FEEL CONFIDENT.",
+          rights_reserved: "Все права защищены.",
+          global_search_ph: "Поиск стрижек, услуг и разделов...",
+          admin_login_heading: "Вход в Админ-панель",
+          admin_login_hint: "Для теста: Логин: <strong>admin</strong> | Пароль: <strong>admin123</strong>",
+          lbl_login: "Логин",
+          lbl_password: "Пароль",
+          btn_login: "Войти",
+          btn_logout: "Выйти",
+          adm_tab_bookings: "Записи",
+          adm_tab_services: "Услуги и Цены",
+          adm_tab_haircuts: "Стрижки",
+          adm_tab_barbers: "Мастера",
+          adm_tab_gallery: "Галерея",
+          adm_tab_reviews: "Отзывы",
+          adm_tab_settings: "Контакты и Безопасность",
+          adm_bookings_heading: "Записи Клиентов",
+          adm_barber_name: "Имя мастера *",
+          adm_barber_spec: "Специализация *",
+          adm_barber_exp: "Опыт работы *",
+          adm_barber_best: "Лучшие стрижки *",
+          adm_barber_photo: "Фото мастера (файл или URL)",
+          adm_barber_portfolio: "Фото портфолио",
+          btn_save_barber: "Сохранить мастера",
+          btn_add_haircut: "Добавить стрижку",
+          btn_upload_gallery: "Загрузить",
+          adm_reviews_heading: "Модерация Отзывов",
+          btn_save_settings: "Сохранить контакты",
+          lbl_new_login: "Новый логин админа",
+          lbl_new_pass: "Новый пароль админа",
+          btn_update_creds: "Обновить логин и пароль",
+          status_pending: "Ожидает",
+          status_confirmed: "Подтверждено",
+          status_cancelled: "Отменено",
+          btn_confirm: "Подтвердить",
+          btn_cancel: "Отменить",
+          btn_delete: "Удалить",
+          btn_save: "Сохранить"
+        },
+        en: {
+          nav_home: "Home",
+          nav_haircuts: "Haircuts",
+          nav_services: "Services",
+          nav_booking: "Booking",
+          nav_barbers: "Barbers",
+          nav_gallery: "Gallery",
+          nav_reviews: "Reviews",
+          nav_contact: "Contact",
+          admin_btn: "Admin",
+          admin_panel_title: "Admin Panel",
+          hero_badge: "LOOK SHARP. FEEL CONFIDENT.",
+          hero_motto: "Har bir soch turmagi — o‘ziga xos uslub!",
+          hero_desc: "Luxury grooming atmosphere, sharp fades and classic cuts, skilled barbers, and real-time double-booking protected appointments.",
+          cta_book: "Book Now",
+          cta_services: "Our Services",
+          cta_about: "About Us",
+          stat_styles: "Haircut Styles",
+          stat_services: "Core Services",
+          stat_langs: "Supported Languages",
+          hero_img_caption: "Precision craft and modern men's grooming in every detail",
+          haircuts_kicker: "15 SIGNATURE STYLES",
+          haircuts_title: "Haircut Gallery",
+          haircuts_subtitle: "Pick your style and jump straight to booking. Prices are editable via the Admin Panel.",
+          haircut_search_ph: "Search haircut style...",
+          btn_select_style: "Select This Style",
+          price_unassigned: "Price TBD",
+          services_kicker: "GROOMING SERVICES",
+          services_title: "Our Services",
+          services_subtitle: "Each service card features an editable price slot managed by the administrator.",
+          booking_kicker: "ONLINE APPOINTMENT",
+          booking_title: "Book Your Chair Online",
+          booking_subtitle: "Select your preferred date and time. Double-booking the same barber at the same slot is prevented.",
+          lbl_name: "Your Name *",
+          ph_name: "Enter your full name",
+          lbl_phone: "Phone Number *",
+          ph_phone: "+998 (90) 000-00-00",
+          lbl_service: "Selected Service *",
+          lbl_barber: "Barber Master *",
+          lbl_haircut: "Haircut Style (optional)",
+          lbl_date: "Date *",
+          lbl_time: "Select Time Slot *",
+          btn_book_submit: "Confirm Booking",
+          any_barber: "Any Available Barber",
+          no_haircut_option: "None selected",
+          slot_booked_label: "Booked",
+          slot_available_hint: "Select an open time slot. Already booked slots are disabled.",
+          barbers_kicker: "MASTER PROFILES",
+          barbers_title: "Barber Masters",
+          barbers_subtitle: "No placeholder or fake barber names/experience are shown until real entries are added.",
+          btn_add_barber_admin: "Add Barber (Admin)",
+          barbers_empty_title: "No barber master profiles added yet",
+          barbers_empty_desc: "Fake names or experience years are never fabricated. Add real barbers through the Admin Panel.",
+          lbl_specialty: "Specialty",
+          lbl_experience: "Experience",
+          lbl_best_cuts: "Signature Cuts",
+          lbl_portfolio: "Portfolio",
+          gallery_kicker: "VISUAL SHOWCASE",
+          gallery_title: "Gallery",
+          cat_all: "All",
+          cat_interior: "Barber shop interior",
+          cat_cutting: "Cutting process",
+          cat_before_after: "Before & after results",
+          cat_styles: "Modern hairstyles",
+          cat_tools: "Barber tools",
+          cat_barbers_work: "Barbers in action",
+          reviews_kicker: "CLIENT REVIEWS",
+          reviews_title: "Client Reviews",
+          reviews_subtitle: "Sample reviews are never presented as real customer feedback when none exist.",
+          review_form_title: "Leave a Review",
+          lbl_rating: "Rating (1–5 stars) *",
+          lbl_reviewer_name: "Your Name *",
+          ph_reviewer_name: "Your name",
+          lbl_review_text: "Your Review *",
+          ph_review_text: "Share your genuine experience...",
+          lbl_review_photo: "Attach Photo (optional)",
+          btn_submit_review: "Submit Review",
+          reviews_empty_title: "No client reviews submitted yet",
+          reviews_empty_desc: "Mock reviews are not displayed as real. Be the first to share your review using the form.",
+          contact_kicker: "LOCATION & CONTACT",
+          contact_title: "Address & Contact",
+          lbl_address: "Address",
+          lbl_phone_slot: "Phone Number",
+          not_set_yet: "Set in Admin Panel",
+          lbl_hours: "Working Hours",
+          footer_slogan: "LOOK SHARP. FEEL CONFIDENT.",
+          rights_reserved: "All rights reserved.",
+          global_search_ph: "Search haircuts, services, or sections...",
+          admin_login_heading: "Admin Sign In",
+          admin_login_hint: "Demo credentials: Username: <strong>admin</strong> | Password: <strong>admin123</strong>",
+          lbl_login: "Username",
+          lbl_password: "Password",
+          btn_login: "Sign In",
+          btn_logout: "Log Out",
+          adm_tab_bookings: "Bookings",
+          adm_tab_services: "Services & Prices",
+          adm_tab_haircuts: "Haircuts",
+          adm_tab_barbers: "Barber Masters",
+          adm_tab_gallery: "Gallery",
+          adm_tab_reviews: "Client Reviews",
+          adm_tab_settings: "Contact & Security",
+          adm_bookings_heading: "Client Bookings",
+          adm_barber_name: "Barber Name *",
+          adm_barber_spec: "Specialty *",
+          adm_barber_exp: "Experience *",
+          adm_barber_best: "Best Haircuts *",
+          adm_barber_photo: "Barber Photo (file or URL)",
+          adm_barber_portfolio: "Portfolio Photos",
+          btn_save_barber: "Save Barber",
+          btn_add_haircut: "Add Haircut",
+          btn_upload_gallery: "Upload",
+          adm_reviews_heading: "Moderate Client Reviews",
+          btn_save_settings: "Save Contact Info",
+          lbl_new_login: "New Admin Username",
+          lbl_new_pass: "New Admin Password",
+          btn_update_creds: "Update Credentials",
+          status_pending: "Pending",
+          status_confirmed: "Confirmed",
+          status_cancelled: "Cancelled",
+          btn_confirm: "Confirm",
+          btn_cancel: "Cancel",
+          btn_delete: "Delete",
+          btn_save: "Save"
+        }
+      };
+
+      function t(key) {
+        return (I18N[currentLang] && I18N[currentLang][key]) || I18N.uz[key] || key;
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* TOAST HELPER & SVG FALLBACK GENERATOR                               */
+      /* ------------------------------------------------------------------- */
+      function showToast(message, type = "info") {
+        const container = document.getElementById("toast-container");
+        if (!container) return;
+
+        const colorMap = {
+          success: "border-emerald-500/60 bg-obsidian-900 text-emerald-300",
+          error: "border-red-500/60 bg-obsidian-900 text-red-300",
+          info: "border-gold-500/60 bg-obsidian-900 text-gold-300"
+        };
+
+        const toast = document.createElement("div");
+        toast.className = `pointer-events-auto rounded-2xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-gold-lg transition-all duration-300 ${colorMap[type] || colorMap.info}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transform = "translateY(10px)";
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      function createFallbackSvgDataUri(label) {
+        const safeText = String(label || "AUREUM BARBER").slice(0, 22).replace(/[<>&"]/g, "");
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#141418"/>
+              <stop offset="100%" stop-color="#09090B"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="450" fill="url(#g)"/>
+          <rect x="24" y="24" width="552" height="402" rx="20" fill="none" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="2"/>
+          <text x="300" y="210" text-anchor="middle" fill="#D4AF37" font-family="Georgia, serif" font-size="26" letter-spacing="3">${safeText}</text>
+          <text x="300" y="248" text-anchor="middle" fill="#A1A1AA" font-family="sans-serif" font-size="13" letter-spacing="2">AUREUM BARBER STUDIO</text>
+        </svg>`;
+        return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+      }
+
+      function attachImageFallback(imgEl, label) {
+        imgEl.addEventListener("error", function onError() {
+          imgEl.removeEventListener("error", onError);
+          imgEl.src = createFallbackSvgDataUri(label);
+        });
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* THEME (DARK / LIGHT MODE) & LANGUAGE SWITCHER                        */
+      /* ------------------------------------------------------------------- */
+      function initTheme() {
+        const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+        const htmlEl = document.documentElement;
+        if (savedTheme === "light") {
+          htmlEl.classList.remove("dark");
+        } else {
+          htmlEl.classList.add("dark");
+        }
+
+        document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+          htmlEl.classList.toggle("dark");
+          const isDark = htmlEl.classList.contains("dark");
+          localStorage.setItem(STORAGE_KEYS.THEME, isDark ? "dark" : "light");
+          showToast(isDark ? "Dark Mode" : "Light Mode", "info");
+        });
+      }
+
+      function applyTranslations() {
+        document.documentElement.lang = currentLang;
+
+        // Update active lang pill styling
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          const active = btn.dataset.langBtn === currentLang;
+          btn.className = active
+            ? "lang-btn px-2.5 py-1.5 rounded-lg transition cursor-pointer bg-gold-500 text-obsidian-950 font-bold"
+            : "lang-btn px-2.5 py-1.5 rounded-lg transition cursor-pointer text-zinc-600 dark:text-zinc-300 hover:text-gold-500";
+        });
+
+        // Text elements
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.dataset.i18n;
+          const val = t(key);
+          if (key === "admin_login_hint") {
+            el.innerHTML = val;
+          } else {
+            el.textContent = val;
+          }
+        });
+
+        // Placeholders
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+          el.placeholder = t(el.dataset.i18nPlaceholder);
+        });
+
+        // Re-render dynamic sections in selected language
+        renderHaircuts();
+        renderServices();
+        populateBookingSelects();
+        renderTimeSlots();
+        renderBarbers();
+        renderGalleryTabs();
+        renderGallery();
+        renderReviews();
+        renderContactInfo();
+        if (isAdminLoggedIn) {
+          renderAdminAll();
+        }
+      }
+
+      function initLanguageSwitcher() {
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentLang = btn.dataset.langBtn;
+            localStorage.setItem(STORAGE_KEYS.LANG, currentLang);
+            applyTranslations();
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* 15 HAIRCUTS RENDERING & SELECTION                                   */
+      /* ------------------------------------------------------------------- */
+      function renderHaircuts() {
+        const grid = document.getElementById("haircut-grid");
+        const query = (document.getElementById("haircut-filter-input").value || "").trim().toLowerCase();
+        grid.innerHTML = "";
+
+        const visibleCuts = haircuts.filter((h) => h.active !== false && (!query || h.name.toLowerCase().includes(query)));
+
+        visibleCuts.forEach((cut, idx) => {
+          const card = document.createElement("article");
+          card.className = "luxury-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-stone-50 dark:bg-obsidian-950 overflow-hidden flex flex-col justify-between";
+
+          const descText = (cut.desc && (cut.desc[currentLang] || cut.desc.uz)) || "";
+          const priceDisplay = cut.price && String(cut.price).trim() !== ""
+            ? `<span class="text-gold-600 dark:text-gold-400 font-bold text-sm">${escapeHtml(cut.price)}</span>`
+            : `<span class="text-xs italic text-zinc-400 dark:text-zinc-500" data-editable-price-slot="true">${t("price_unassigned")}</span>`;
+
+          card.innerHTML = `
+            <div>
+              <div class="zoom-media relative aspect-[4/3] bg-obsidian-900 overflow-hidden">
+                <img src="${escapeAttr(cut.photo || PHOTO_POOL.fade1)}" alt="${escapeAttr(cut.name)}" class="w-full h-full object-cover" />
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-obsidian-950/80 border border-gold-500/40 text-[11px] font-bold text-gold-400">
+                  #${idx + 1}
+                </span>
+              </div>
+              <div class="p-4">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-display text-base font-bold text-zinc-900 dark:text-white">${escapeHtml(cut.name)}</h3>
+                </div>
+                <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">${escapeHtml(descText)}</p>
+              </div>
+            </div>
+            <div class="px-4 pb-4 pt-2 border-t border-zinc-200/70 dark:border-zinc-800/80 space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-zinc-500 dark:text-zinc-400">Narx / Price:</span>
+                ${priceDisplay}
+              </div>
+              <button type="button" data-select-haircut="${escapeAttr(cut.name)}" class="select-haircut-btn w-full py-2.5 px-3 rounded-xl border border-gold-500/50 bg-gold-500/10 hover:bg-gold-500 hover:text-obsidian-950 text-gold-600 dark:text-gold-400 text-xs font-bold tracking-wide transition cursor-pointer">
+                ${t("btn_select_style")}
+              </button>
+            </div>
+          `;
+
+          const imgEl = card.querySelector("img");
+          attachImageFallback(imgEl, cut.name);
+
+          card.querySelector(".select-haircut-btn").addEventListener("click", () => {
+            const hcSelect = document.getElementById("booking-haircut");
+            if (hcSelect) {
+              hcSelect.value = cut.name;
+            }
+            const srvSelect = document.getElementById("booking-service");
+            if (srvSelect && srvSelect.options.length > 0) {
+              // Default to first or fade haircut service if available
+              const fadeOpt = Array.from(srvSelect.options).find((o) => o.value.toLowerCase().includes("fade"));
+              if (fadeOpt) srvSelect.value = fadeOpt.value;
+            }
+            document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+            showToast(`${cut.name} — ${t("btn_select_style")}`, "success");
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* 8 SERVICES RENDERING (WITH EDITABLE PRICE SLOTS)                    */
+      /* ------------------------------------------------------------------- */
+      function renderServices() {
+        const grid = document.getElementById("services-grid");
+        grid.innerHTML = "";
+
+        services.forEach((srv, idx) => {
+          const title = srv[currentLang] || srv.uz || srv.en;
+          const desc = srv[`desc_${currentLang}`] || srv.desc_uz || srv.desc_en || "";
+          const hasPrice = srv.price && String(srv.price).trim() !== "";
+
+          const card = document.createElement("article");
+          card.className = "luxury-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900 p-6 flex flex-col justify-between reveal-on-scroll is-visible";
+
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-500/40 text-gold-500 font-display font-bold text-sm flex items-center justify-center">
+                  0${idx + 1}
+                </span>
+                <span class="text-[11px] uppercase tracking-widest text-zinc-400">AUREUM</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-zinc-900 dark:text-white">${escapeHtml(title)}</h3>
+              <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">${escapeHtml(desc)}</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2">
+              <div class="text-xs font-semibold ${hasPrice ? "text-gold-600 dark:text-gold-400" : "text-zinc-400 italic"}">
+                ${hasPrice ? escapeHtml(srv.price) : t("price_unassigned")}
+              </div>
+              <a href="#booking" data-pick-service="${escapeAttr(title)}" class="pick-service-link text-xs font-bold text-gold-600 dark:text-gold-400 hover:underline">
+                ${t("cta_book")} &rarr;
+              </a>
+            </div>
+          `;
+
+          card.querySelector(".pick-service-link").addEventListener("click", () => {
+            const srvSelect = document.getElementById("booking-service");
+            if (srvSelect) srvSelect.value = title;
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* ONLINE BOOKING SYSTEM & DOUBLE-BOOKING PREVENTION                   */
+      /* ------------------------------------------------------------------- */
+      function populateBookingSelects() {
+        const srvSelect = document.getElementById("booking-service");
+        const brbSelect = document.getElementById("booking-barber");
+        const hcSelect = document.getElementById("booking-haircut");
+
+        const prevSrv = srvSelect.value;
+        const prevBrb = brbSelect.value;
+        const prevHc = hcSelect.value;
+
+        // Services options
+        srvSelect.innerHTML = "";
+        services.forEach((s) => {
+          const label = s[currentLang] || s.uz || s.en;
+          const opt = document.createElement("option");
+          opt.value = label;
+          opt.textContent = s.price ? `${label} (${s.price})` : label;
+          srvSelect.appendChild(opt);
+        });
+        if (prevSrv && Array.from(srvSelect.options).some((o) => o.value === prevSrv)) {
+          srvSelect.value = prevSrv;
+        }
+
+        // Barbers options (only real barbers if added, plus Any Barber option)
+        brbSelect.innerHTML = "";
+        const anyOpt = document.createElement("option");
+        anyOpt.value = "__ANY__";
+        anyOpt.textContent = t("any_barber");
+        brbSelect.appendChild(anyOpt);
+
+        barbers.forEach((b) => {
+          const opt = document.createElement("option");
+          opt.value = b.id;
+          opt.textContent = `${b.name} (${b.specialty})`;
+          brbSelect.appendChild(opt);
+        });
+        if (prevBrb && Array.from(brbSelect.options).some((o) => o.value === prevBrb)) {
+          brbSelect.value = prevBrb;
+        }
+
+        // Haircut options
+        hcSelect.innerHTML = "";
+        const noneOpt = document.createElement("option");
+        noneOpt.value = "";
+        noneOpt.textContent = t("no_haircut_option");
+        hcSelect.appendChild(noneOpt);
+
+        haircuts.filter((h) => h.active !== false).forEach((h) => {
+          const opt = document.createElement("option");
+          opt.value = h.name;
+          opt.textContent = h.name;
+          hcSelect.appendChild(opt);
+        });
+        if (prevHc && Array.from(hcSelect.options).some((o) => o.value === prevHc)) {
+          hcSelect.value = prevHc;
+        }
+      }
+
+      function isSlotTaken(barberId, dateStr, timeStr) {
+        if (!dateStr || !timeStr) return false;
+        return bookings.some((bk) => {
+          if (bk.status === "cancelled") return false;
+          if (bk.date !== dateStr || bk.time !== timeStr) return false;
+          // If specific barber selected, block if that barber is booked at that time
+          if (barberId && barberId !== "__ANY__") {
+            return bk.barberId === barberId;
+          }
+          // If "__ANY__" selected and specific barbers exist, check if all barbers are taken; if no barbers added, check any booking at slot
+          if (barbers.length === 0) {
+            return bk.barberId === "__ANY__";
+          }
+          const bookedBarberIds = bookings
+            .filter((x) => x.status !== "cancelled" && x.date === dateStr && x.time === timeStr)
+            .map((x) => x.barberId);
+          return barbers.every((b) => bookedBarberIds.includes(b.id));
+        });
+      }
+
+      function renderTimeSlots() {
+        const container = document.getElementById("time-slots-container");
+        const note = document.getElementById("slot-status-note");
+        const dateVal = document.getElementById("booking-date").value;
+        const barberVal = document.getElementById("booking-barber").value;
+
+        const currentSelectedSlot = container.dataset.selectedTime || "";
+        container.innerHTML = "";
+        note.textContent = t("slot_available_hint");
+
+        TIME_SLOTS.forEach((slot) => {
+          const taken = isSlotTaken(barberVal, dateVal, slot);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.timeSlot = slot;
+
+          if (taken) {
+            btn.disabled = true;
+            btn.className = "py-2.5 px-2 rounded-xl border border-red-500/30 bg-red-500/10 text-red-400/80 text-xs font-semibold cursor-not-allowed line-through";
+            btn.textContent = `${slot} (${t("slot_booked_label")})`;
+          } else {
+            const isSelected = currentSelectedSlot === slot;
+            btn.className = isSelected
+              ? "slot-btn py-2.5 px-2 rounded-xl border border-gold-400 bg-gold-500 text-obsidian-950 text-xs font-bold transition cursor-pointer"
+              : "slot-btn py-2.5 px-2 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-900 hover:border-gold-500 text-zinc-800 dark:text-zinc-200 text-xs font-semibold transition cursor-pointer";
+            btn.textContent = slot;
+
+            btn.addEventListener("click", () => {
+              container.dataset.selectedTime = slot;
+              renderTimeSlots();
+              hideBookingFeedback();
+            });
+          }
+
+          container.appendChild(btn);
+        });
+
+        // Clear selected time if it became unavailable
+        if (currentSelectedSlot && isSlotTaken(barberVal, dateVal, currentSelectedSlot)) {
+          container.dataset.selectedTime = "";
+        }
+      }
+
+      function showBookingFeedback(msg, isError = true) {
+        const box = document.getElementById("booking-feedback");
+        box.className = `rounded-2xl p-4 text-sm font-medium border ${
+          isError
+            ? "border-red-500/50 bg-red-500/10 text-red-600 dark:text-red-300"
+            : "border-emerald-500/50 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+        }`;
+        box.textContent = msg;
+        box.classList.remove("hidden");
+      }
+
+      function hideBookingFeedback() {
+        const box = document.getElementById("booking-feedback");
+        box.classList.add("hidden");
+        box.textContent = "";
+      }
+
+      function initBookingSystem() {
+        const dateInput = document.getElementById("booking-date");
+        const todayStr = new Date().toISOString().split("T")[0];
+        dateInput.min = todayStr;
+        if (!dateInput.value) dateInput.value = todayStr;
+
+        populateBookingSelects();
+        renderTimeSlots();
+
+        dateInput.addEventListener("change", renderTimeSlots);
+        document.getElementById("booking-barber").addEventListener("change", renderTimeSlots);
+
+        document.getElementById("booking-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          hideBookingFeedback();
+
+          const name = document.getElementById("booking-name").value.trim();
+          const phone = document.getElementById("booking-phone").value.trim();
+          const service = document.getElementById("booking-service").value;
+          const barberId = document.getElementById("booking-barber").value;
+          const haircut = document.getElementById("booking-haircut").value;
+          const date = dateInput.value;
+          const time = document.getElementById("time-slots-container").dataset.selectedTime || "";
+
+          if (!name || name.length < 2) {
+            showBookingFeedback(currentLang === "ru" ? "Введите ваше имя." : currentLang === "en" ? "Please enter your name." : "Iltimos, ismingizni kiriting.");
+            return;
+          }
+          if (!phone || phone.length < 7) {
+            showBookingFeedback(currentLang === "ru" ? "Введите корректный телефон." : currentLang === "en" ? "Please enter a valid phone number." : "Iltimos, telefon raqamini kiriting.");
+            return;
+          }
+          if (!date) {
+            showBookingFeedback(currentLang === "ru" ? "Выберите дату." : currentLang === "en" ? "Please pick a date." : "Iltimos, sanani tanlang.");
+            return;
+          }
+          if (!time) {
+            showBookingFeedback(currentLang === "ru" ? "Выберите свободное время." : currentLang === "en" ? "Please select a time slot." : "Iltimos, vaqt oralig‘ini tanlang.");
+            return;
+          }
+
+          // Strict double-booking prevention check
+          if (isSlotTaken(barberId, date, time)) {
+            showBookingFeedback(
+              currentLang === "ru"
+                ? "Это время уже занято для выбранного мастера. Выберите другой слот."
+                : currentLang === "en"
+                  ? "This time slot is already booked for the selected barber. Please choose another time."
+                  : "Tanlangan usta uchun bu vaqt allaqachon band qilingan. Boshqa vaqt tanlang."
+            );
+            renderTimeSlots();
+            return;
+          }
+
+          const matchedBarber = barbers.find((b) => b.id === barberId);
+          const barberName = matchedBarber ? matchedBarber.name : t("any_barber");
+
+          const newBooking = {
+            id: `bk-${Date.now()}`,
+            name,
+            phone,
+            service,
+            barberId,
+            barberName,
+            haircut,
+            date,
+            time,
+            status: "pending",
+            createdAt: new Date().toISOString()
+          };
+
+          bookings.unshift(newBooking);
+          saveJSON(STORAGE_KEYS.BOOKINGS, bookings);
+
+          renderTimeSlots();
+          if (isAdminLoggedIn) {
+            renderAdminBookings();
+          }
+
+          document.getElementById("booking-name").value = "";
+          document.getElementById("booking-phone").value = "";
+          document.getElementById("time-slots-container").dataset.selectedTime = "";
+          renderTimeSlots();
+
+          const successMsg =
+            currentLang === "ru"
+              ? `Запись создана на ${date} в ${time}.`
+              : currentLang === "en"
+                ? `Appointment booked for ${date} at ${time}.`
+                : `Navbatingiz ${date} kuni soat ${time} ga muvaffaqiyatli saqlandi!`;
+
+          showBookingFeedback(successMsg, false);
+          showToast(successMsg, "success");
+        });
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* BARBER MASTERS SECTION (NO FAKE NAMES/EXPERIENCE BEFORE ENTRY)     */
+      /* ------------------------------------------------------------------- */
+      function renderBarbers() {
+        const grid = document.getElementById("barbers-grid");
+        grid.innerHTML = "";
+
+        if (!barbers.length) {
+          grid.className = "grid grid-cols-1";
+          const emptyCard = document.createElement("div");
+          emptyCard.className = "rounded-3xl border border-dashed border-gold-500/40 bg-white dark:bg-obsidian-900/70 p-8 sm:p-12 text-center max-w-2xl mx-auto";
+          emptyCard.innerHTML = `
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-500 mb-4">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-zinc-900 dark:text-white">${t("barbers_empty_title")}</h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">${t("barbers_empty_desc")}</p>
+            <button id="empty-open-admin-barber" type="button" class="btn-gold mt-6 px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer">
+              ${t("btn_add_barber_admin")}
+            </button>
+          `;
+          grid.appendChild(emptyCard);
+
+          document.getElementById("empty-open-admin-barber").addEventListener("click", () => {
+            openAdminModal("barbers");
+          });
+          return;
+        }
+
+        grid.className = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7";
+        barbers.forEach((b) => {
+          const card = document.createElement("article");
+          card.className = "luxury-card rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900 overflow-hidden flex flex-col justify-between";
+
+          const portfolioHtml = (b.portfolio && b.portfolio.length)
+            ? `<div class="mt-4 pt-3 border-t border-zinc-200 dark:border-zinc-800">
+                 <p class="text-[11px] uppercase tracking-wider font-semibold text-zinc-500 dark:text-zinc-400 mb-2">${t("lbl_portfolio")}</p>
+                 <div class="grid grid-cols-3 gap-2">
+                   ${b.portfolio.map((pSrc) => `<img src="${escapeAttr(pSrc)}" alt="${escapeAttr(b.name)} portfolio" class="h-16 w-full object-cover rounded-xl border border-gold-500/25 cursor-pointer" />`).join("")}
+                 </div>
+               </div>`
+            : "";
+
+          card.innerHTML = `
+            <div>
+              <div class="zoom-media aspect-[4/3] bg-obsidian-950 overflow-hidden">
+                <img src="${escapeAttr(b.photo || createFallbackSvgDataUri(b.name))}" alt="${escapeAttr(b.name)}" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-6 space-y-2.5">
+                <h3 class="font-display text-xl font-bold text-zinc-900 dark:text-white">${escapeHtml(b.name)}</h3>
+                <p class="text-xs font-semibold uppercase tracking-wider text-gold-600 dark:text-gold-400">${escapeHtml(b.specialty)}</p>
+                <div class="text-xs text-zinc-600 dark:text-zinc-300 space-y-1 pt-1">
+                  <p><strong class="text-zinc-800 dark:text-zinc-100">${t("lbl_experience")}:</strong> ${escapeHtml(b.experience)}</p>
+                  <p><strong class="text-zinc-800 dark:text-zinc-100">${t("lbl_best_cuts")}:</strong> ${escapeHtml(b.bestHaircuts)}</p>
+                </div>
+                ${portfolioHtml}
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button type="button" data-book-barber="${escapeAttr(b.id)}" class="book-barber-btn btn-gold w-full py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer">
+                ${t("cta_book")}
+              </button>
+            </div>
+          `;
+
+          attachImageFallback(card.querySelector("img"), b.name);
+          card.querySelectorAll("img").forEach((img) => {
+            attachImageFallback(img, b.name);
+          });
+
+          card.querySelector(".book-barber-btn").addEventListener("click", () => {
+            document.getElementById("booking-barber").value = b.id;
+            renderTimeSlots();
+            document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* GALLERY SECTION & LIGHTBOX                                          */
+      /* ------------------------------------------------------------------- */
+      const GALLERY_CATEGORIES = [
+        { key: "all", i18n: "cat_all" },
+        { key: "interior", i18n: "cat_interior" },
+        { key: "cutting", i18n: "cat_cutting" },
+        { key: "before_after", i18n: "cat_before_after" },
+        { key: "styles", i18n: "cat_styles" },
+        { key: "tools", i18n: "cat_tools" },
+        { key: "barbers_work", i18n: "cat_barbers_work" }
+      ];
+
+      function renderGalleryTabs() {
+        const tabsWrap = document.getElementById("gallery-tabs");
+        tabsWrap.innerHTML = "";
+
+        GALLERY_CATEGORIES.forEach((cat) => {
+          const active = activeGalleryCat === cat.key;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = t(cat.i18n);
+          btn.className = active
+            ? "px-3.5 py-2 rounded-xl text-xs font-bold bg-gold-500 text-obsidian-950 transition cursor-pointer"
+            : "px-3.5 py-2 rounded-xl text-xs font-semibold border border-zinc-200 dark:border-zinc-700 bg-stone-50 dark:bg-obsidian-950 text-zinc-700 dark:text-zinc-300 hover:border-gold-500 transition cursor-pointer";
+          btn.addEventListener("click", () => {
+            activeGalleryCat = cat.key;
+            renderGalleryTabs();
+            renderGallery();
+          });
+          tabsWrap.appendChild(btn);
+        });
+      }
+
+      function getFilteredGallery() {
+        return activeGalleryCat === "all"
+          ? galleryItems
+          : galleryItems.filter((item) => item.category === activeGalleryCat);
+      }
+
+      function renderGallery() {
+        const grid = document.getElementById("gallery-grid");
+        grid.innerHTML = "";
+        const items = getFilteredGallery();
+
+        items.forEach((item, index) => {
+          const titleText = typeof item.title === "string"
+            ? item.title
+            : (item.title[currentLang] || item.title.uz || item.title.en);
+
+          const card = document.createElement("div");
+          card.className = "luxury-card group relative rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-obsidian-900 aspect-[4/3] cursor-pointer";
+          card.innerHTML = `
+            <img src="${escapeAttr(item.photo)}" alt="${escapeAttr(titleText)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-transparent to-transparent opacity-90"></div>
+            <div class="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-2">
+              <div>
+                <span class="block text-[10px] uppercase tracking-widest text-gold-400 font-semibold">${escapeHtml(t("cat_" + item.category) || item.category)}</span>
+                <h3 class="text-sm font-bold text-white mt-0.5">${escapeHtml(titleText)}</h3>
+              </div>
+              <span class="w-8 h-8 rounded-lg bg-gold-500/20 border border-gold-500/40 text-gold-300 flex items-center justify-center text-xs">+</span>
+            </div>
+          `;
+
+          attachImageFallback(card.querySelector("img"), titleText);
+          card.addEventListener("click", () => openLightbox(index));
+          grid.appendChild(card);
+        });
+      }
+
+      function openLightbox(index) {
+        const items = getFilteredGallery();
+        if (!items.length) return;
+        lightboxIndex = (index + items.length) % items.length;
+        const current = items[lightboxIndex];
+        const titleText = typeof current.title === "string"
+          ? current.title
+          : (current.title[currentLang] || current.title.uz || current.title.en);
+
+        const imgEl = document.getElementById("lightbox-img");
+        imgEl.src = current.photo;
+        imgEl.alt = titleText;
+        attachImageFallback(imgEl, titleText);
+
+        document.getElementById("lightbox-cat").textContent = t("cat_" + current.category) || current.category;
+        document.getElementById("lightbox-title").textContent = titleText;
+
+        const modal = document.getElementById("lightbox-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeLightbox() {
+        const modal = document.getElementById("lightbox-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function initLightbox() {
+        document.getElementById("close-lightbox-btn").addEventListener("click", closeLightbox);
+        document.getElementById("prev-lightbox-btn").addEventListener("click", () => openLightbox(lightboxIndex - 1));
+        document.getElementById("next-lightbox-btn").addEventListener("click", () => openLightbox(lightboxIndex + 1));
+        document.getElementById("mob-prev-lightbox").addEventListener("click", () => openLightbox(lightboxIndex - 1));
+        document.getElementById("mob-next-lightbox").addEventListener("click", () => openLightbox(lightboxIndex + 1));
+
+        document.getElementById("lightbox-modal").addEventListener("click", (e) => {
+          if (e.target.id === "lightbox-modal") closeLightbox();
+        });
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* CLIENT REVIEWS SECTION (NO FAKE REVIEWS PRETENDING TO BE REAL)    */
+      /* ------------------------------------------------------------------- */
+      function initStarSelector() {
+        const wrap = document.getElementById("star-rating-input");
+        const hiddenVal = document.getElementById("review-rating-value");
+        wrap.innerHTML = "";
+
+        function paintStars(val) {
+          hiddenVal.value = String(val);
+          wrap.querySelectorAll("button").forEach((btn, i) => {
+            const filled = i < val;
+            btn.className = `text-2xl transition cursor-pointer ${filled ? "text-gold-400 scale-105" : "text-zinc-400 dark:text-zinc-600"}`;
+          });
+        }
+
+        for (let i = 1; i <= 5; i++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("aria-label", `${i} stars`);
+          btn.textContent = "★";
+          btn.addEventListener("click", () => paintStars(i));
+          wrap.appendChild(btn);
+        }
+
+        paintStars(5);
+      }
+
+      function renderReviews() {
+        const container = document.getElementById("reviews-list");
+        container.innerHTML = "";
+
+        if (!reviews.length) {
+          container.innerHTML = `
+            <div class="rounded-3xl border border-dashed border-gold-500/40 bg-white dark:bg-obsidian-900/70 p-8 sm:p-10 text-center">
+              <div class="text-2xl text-gold-500 mb-2">★★★★★</div>
+              <h3 class="font-display text-xl font-bold text-zinc-900 dark:text-white">${t("reviews_empty_title")}</h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 max-w-md mx-auto leading-relaxed">${t("reviews_empty_desc")}</p>
+            </div>
+          `;
+          return;
+        }
+
+        reviews.forEach((rev) => {
+          const stars = "★".repeat(rev.rating || 5) + "☆".repeat(5 - (rev.rating || 5));
+          const card = document.createElement("article");
+          card.className = "rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900 p-5 sm:p-6 shadow-sm";
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h4 class="font-bold text-base text-zinc-900 dark:text-white">${escapeHtml(rev.name)}</h4>
+              <span class="text-gold-400 text-sm tracking-wider">${stars}</span>
+            </div>
+            <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">${escapeHtml(rev.text)}</p>
+            ${rev.photo ? `<img src="${escapeAttr(rev.photo)}" alt="${escapeAttr(rev.name)}" class="mt-3 h-28 w-28 object-cover rounded-xl border border-gold-500/30" />` : ""}
+            <p class="text-[11px] text-zinc-400 mt-3">${escapeHtml(rev.dateLabel || "")}</p>
+          `;
+          if (rev.photo) {
+            attachImageFallback(card.querySelector("img"), rev.name);
+          }
+          container.appendChild(card);
+        });
+      }
+
+      function initReviewForm() {
+        initStarSelector();
+
+        const photoInput = document.getElementById("review-photo");
+        const previewWrap = document.getElementById("review-photo-preview");
+        const previewImg = previewWrap.querySelector("img");
+        let uploadedPhotoData = "";
+
+        photoInput.addEventListener("change", () => {
+          const file = photoInput.files && photoInput.files[0];
+          if (!file) {
+            uploadedPhotoData = "";
+            previewWrap.classList.add("hidden");
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            uploadedPhotoData = ev.target.result;
+            previewImg.src = uploadedPhotoData;
+            previewWrap.classList.remove("hidden");
+          };
+          reader.readAsDataURL(file);
+        });
+
+        document.getElementById("review-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("review-name").value.trim();
+          const text = document.getElementById("review-text").value.trim();
+          const rating = parseInt(document.getElementById("review-rating-value").value, 10) || 5;
+
+          if (!name || !text) {
+            showToast(currentLang === "en" ? "Please fill name and review." : "Iltimos, ism va fikr matnini kiriting.", "error");
+            return;
+          }
+
+          const newReview = {
+            id: `rev-${Date.now()}`,
+            name,
+            text,
+            rating,
+            photo: uploadedPhotoData,
+            dateLabel: new Date().toLocaleDateString()
+          };
+
+          reviews.unshift(newReview);
+          saveJSON(STORAGE_KEYS.REVIEWS, reviews);
+
+          document.getElementById("review-name").value = "";
+          document.getElementById("review-text").value = "";
+          photoInput.value = "";
+          uploadedPhotoData = "";
+          previewWrap.classList.add("hidden");
+          initStarSelector();
+
+          renderReviews();
+          if (isAdminLoggedIn) renderAdminReviews();
+          showToast(currentLang === "en" ? "Review published!" : "Fikringiz muvaffaqiyatli qo‘shildi!", "success");
+        });
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* CONTACT INFO & SOCIAL LINKS RENDERING                               */
+      /* ------------------------------------------------------------------- */
+      function renderContactInfo() {
+        const phoneTextEl = document.getElementById("contact-phone-text");
+        const phoneLinkEl = document.getElementById("contact-phone-link");
+        const hoursEl = document.getElementById("contact-hours-text");
+        const tgLink = document.getElementById("contact-telegram-link");
+        const igLink = document.getElementById("contact-instagram-link");
+        const floatTg = document.getElementById("floating-telegram");
+        const floatWa = document.getElementById("floating-whatsapp");
+
+        if (settings.phone && settings.phone.trim() !== "") {
+          phoneTextEl.textContent = settings.phone.trim();
+          const cleanDigits = settings.phone.replace(/[^\d+]/g, "");
+          phoneLinkEl.href = `tel:${cleanDigits}`;
+          const waDigits = settings.phone.replace(/\D/g, "");
+          if (waDigits) floatWa.href = `https://wa.me/${waDigits}`;
+        } else {
+          phoneTextEl.textContent = t("not_set_yet");
+          phoneLinkEl.href = "#contact";
+          floatWa.href = "https://whatsapp.com";
+        }
+
+        hoursEl.textContent = settings.hours || "09:00 — 21:00";
+
+        const tgUrl = settings.telegram && settings.telegram.trim() !== "" ? settings.telegram.trim() : "https://t.me";
+        const igUrl = settings.instagram && settings.instagram.trim() !== "" ? settings.instagram.trim() : "https://instagram.com";
+
+        tgLink.href = tgUrl;
+        floatTg.href = tgUrl;
+        igLink.href = igUrl;
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* ADMIN PANEL (LOGIN PROTECTED + FULL MANAGEMENT)                    */
+      /* ------------------------------------------------------------------- */
+      function openAdminModal(initialTab = "bookings") {
+        const modal = document.getElementById("admin-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        if (isAdminLoggedIn) {
+          showAdminDashboard(initialTab);
+        } else {
+          document.getElementById("admin-login-view").classList.remove("hidden");
+          document.getElementById("admin-dashboard-view").classList.add("hidden");
+          document.getElementById("admin-logout-btn").classList.add("hidden");
+        }
+      }
+
+      function closeAdminModal() {
+        const modal = document.getElementById("admin-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function showAdminDashboard(tabName = "bookings") {
+        document.getElementById("admin-login-view").classList.add("hidden");
+        document.getElementById("admin-dashboard-view").classList.remove("hidden");
+        document.getElementById("admin-logout-btn").classList.remove("hidden");
+        switchAdminTab(tabName);
+        renderAdminAll();
+      }
+
+      function switchAdminTab(tabName) {
+        document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+          const active = btn.dataset.adminTab === tabName;
+          btn.className = active
+            ? "admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-gold-500 text-obsidian-950 cursor-pointer"
+            : "admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-zinc-100 dark:bg-obsidian-900 text-zinc-700 dark:text-zinc-300 hover:text-gold-500 cursor-pointer";
+        });
+
+        document.querySelectorAll(".admin-pane").forEach((pane) => {
+          pane.classList.toggle("hidden", pane.id !== `admin-pane-${tabName}`);
+        });
+      }
+
+      function renderAdminAll() {
+        renderAdminBookings();
+        renderAdminServices();
+        renderAdminHaircuts();
+        renderAdminBarbers();
+        renderAdminGallery();
+        renderAdminReviews();
+        fillSettingsInputs();
+      }
+
+      function renderAdminBookings() {
+        const wrap = document.getElementById("admin-bookings-list");
+        wrap.innerHTML = "";
+
+        if (!bookings.length) {
+          wrap.innerHTML = `<p class="text-sm text-zinc-500 dark:text-zinc-400 py-4">${currentLang === "en" ? "No bookings yet." : "Hozircha navbatlar mavjud emas."}</p>`;
+          return;
+        }
+
+        bookings.forEach((bk) => {
+          const badgeMap = {
+            pending: "bg-amber-500/15 text-amber-500 border-amber-500/40",
+            confirmed: "bg-emerald-500/15 text-emerald-400 border-emerald-500/40",
+            cancelled: "bg-red-500/15 text-red-400 border-red-500/40"
+          };
+          const statusLabel =
+            bk.status === "confirmed" ? t("status_confirmed") : bk.status === "cancelled" ? t("status_cancelled") : t("status_pending");
+
+          const row = document.createElement("div");
+          row.className = "rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-stone-50 dark:bg-obsidian-900 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4";
+          row.innerHTML = `
+            <div class="space-y-1 text-xs sm:text-sm">
+              <div class="flex flex-wrap items-center gap-2">
+                <strong class="text-zinc-900 dark:text-white">${escapeHtml(bk.name)}</strong>
+                <span class="text-zinc-500">(${escapeHtml(bk.phone)})</span>
+                <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${badgeMap[bk.status] || badgeMap.pending}">${statusLabel}</span>
+              </div>
+              <p class="text-zinc-600 dark:text-zinc-300">
+                <strong>${escapeHtml(bk.service)}</strong>${bk.haircut ? ` • <span class="text-gold-500">${escapeHtml(bk.haircut)}</span>` : ""}
+              </p>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400">
+                ${escapeHtml(bk.date)} | <strong>${escapeHtml(bk.time)}</strong> • ${escapeHtml(bk.barberName || t("any_barber"))}
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-bk-action="confirmed" data-bk-id="${bk.id}" class="bk-act-btn px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">${t("btn_confirm")}</button>
+              <button type="button" data-bk-action="cancelled" data-bk-id="${bk.id}" class="bk-act-btn px-3 py-1.5 rounded-xl bg-red-600/90 hover:bg-red-500 text-white text-xs font-bold cursor-pointer">${t("btn_cancel")}</button>
+              <button type="button" data-bk-delete="${bk.id}" class="bk-del-btn px-3 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-700 text-xs font-semibold hover:border-red-500 hover:text-red-500 cursor-pointer">${t("btn_delete")}</button>
+            </div>
+          `;
+
+          row.querySelectorAll(".bk-act-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const target = bookings.find((x) => x.id === btn.dataset.bkId);
+              if (target) {
+                target.status = btn.dataset.bkAction;
+                saveJSON(STORAGE_KEYS.BOOKINGS, bookings);
+                renderAdminBookings();
+                renderTimeSlots();
+                showToast("Status updated", "success");
+              }
+            });
+          });
+
+          row.querySelector(".bk-del-btn").addEventListener("click", () => {
+            bookings = bookings.filter((x) => x.id !== bk.id);
+            saveJSON(STORAGE_KEYS.BOOKINGS, bookings);
+            renderAdminBookings();
+            renderTimeSlots();
+            showToast("Booking removed", "info");
+          });
+
+          wrap.appendChild(row);
+        });
+      }
+
+      function renderAdminServices() {
+        const wrap = document.getElementById("admin-services-list");
+        wrap.innerHTML = "";
+
+        services.forEach((srv) => {
+          const row = document.createElement("div");
+          row.className = "rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-stone-50 dark:bg-obsidian-900 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+          row.innerHTML = `
+            <div>
+              <p class="font-bold text-sm text-zinc-900 dark:text-white">${escapeHtml(srv[currentLang] || srv.uz)}</p>
+              <p class="text-xs text-zinc-500">UZ: ${escapeHtml(srv.uz)} • EN: ${escapeHtml(srv.en || "")}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="text" value="${escapeAttr(srv.price || "")}" placeholder="${t("price_unassigned")}" class="srv-price-input w-40 px-3 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-xs" />
+              <button type="button" class="srv-save-btn btn-gold px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">${t("btn_save")}</button>
+              <button type="button" class="srv-del-btn px-3 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 text-xs hover:text-red-500 cursor-pointer">&times;</button>
+            </div>
+          `;
+
+          row.querySelector(".srv-save-btn").addEventListener("click", () => {
+            srv.price = row.querySelector(".srv-price-input").value.trim();
+            saveJSON(STORAGE_KEYS.SERVICES, services);
+            renderServices();
+            populateBookingSelects();
+            showToast("Service price saved", "success");
+          });
+
+          row.querySelector(".srv-del-btn").addEventListener("click", () => {
+            services = services.filter((x) => x.id !== srv.id);
+            saveJSON(STORAGE_KEYS.SERVICES, services);
+            renderServices();
+            renderAdminServices();
+            populateBookingSelects();
+          });
+
+          wrap.appendChild(row);
+        });
+      }
+
+      function renderAdminHaircuts() {
+        const wrap = document.getElementById("admin-haircuts-list");
+        wrap.innerHTML = "";
+
+        haircuts.forEach((hc) => {
+          const row = document.createElement("div");
+          row.className = "rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-stone-50 dark:bg-obsidian-900 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+          row.innerHTML = `
+            <div class="flex items-center gap-3">
+              <input type="checkbox" ${hc.active !== false ? "checked" : ""} class="hc-active-chk w-4 h-4 accent-amber-500 cursor-pointer" />
+              <span class="font-bold text-sm text-zinc-900 dark:text-white">${escapeHtml(hc.name)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="text" value="${escapeAttr(hc.price || "")}" placeholder="${t("price_unassigned")}" class="hc-price-input w-36 px-3 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-950 text-xs" />
+              <button type="button" class="hc-save-btn btn-gold px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">${t("btn_save")}</button>
+              <button type="button" class="hc-del-btn px-2.5 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-700 text-xs hover:text-red-500 cursor-pointer">&times;</button>
+            </div>
+          `;
+
+          row.querySelector(".hc-active-chk").addEventListener("change", (e) => {
+            hc.active = e.target.checked;
+            saveJSON(STORAGE_KEYS.HAIRCUTS, haircuts);
+            renderHaircuts();
+            populateBookingSelects();
+          });
+
+          row.querySelector(".hc-save-btn").addEventListener("click", () => {
+            hc.price = row.querySelector(".hc-price-input").value.trim();
+            saveJSON(STORAGE_KEYS.HAIRCUTS, haircuts);
+            renderHaircuts();
+            showToast(`${hc.name} updated`, "success");
+          });
+
+          row.querySelector(".hc-del-btn").addEventListener("click", () => {
+            haircuts = haircuts.filter((x) => x.id !== hc.id);
+            saveJSON(STORAGE_KEYS.HAIRCUTS, haircuts);
+            renderHaircuts();
+            renderAdminHaircuts();
+            populateBookingSelects();
+          });
+
+          wrap.appendChild(row);
+        });
+      }
+
+      function renderAdminBarbers() {
+        const wrap = document.getElementById("admin-barbers-list");
+        wrap.innerHTML = "";
+
+        if (!barbers.length) {
+          wrap.innerHTML = `<p class="text-xs text-zinc-500">${t("barbers_empty_title")}</p>`;
+          return;
+        }
+
+        barbers.forEach((b) => {
+          const row = document.createElement("div");
+          row.className = "rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-stone-50 dark:bg-obsidian-900 p-4 flex items-center justify-between gap-3";
+          row.innerHTML = `
+            <div>
+              <p class="font-bold text-sm text-zinc-900 dark:text-white">${escapeHtml(b.name)}</p>
+              <p class="text-xs text-zinc-500">${escapeHtml(b.specialty)} • ${escapeHtml(b.experience)} • ${escapeHtml(b.bestHaircuts)}</p>
+            </div>
+            <button type="button" class="px-3 py-1.5 rounded-xl bg-red-600/90 text-white text-xs font-bold cursor-pointer">${t("btn_delete")}</button>
+          `;
+          row.querySelector("button").addEventListener("click", () => {
+            barbers = barbers.filter((x) => x.id !== b.id);
+            saveJSON(STORAGE_KEYS.BARBERS, barbers);
+            renderBarbers();
+            renderAdminBarbers();
+            populateBookingSelects();
+            renderTimeSlots();
+          });
+          wrap.appendChild(row);
+        });
+      }
+
+      function renderAdminGallery() {
+        const wrap = document.getElementById("admin-gallery-list");
+        wrap.innerHTML = "";
+
+        galleryItems.forEach((item) => {
+          const titleText = typeof item.title === "string"
+            ? item.title
+            : (item.title[currentLang] || item.title.uz || item.title.en);
+
+          const card = document.createElement("div");
+          card.className = "rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-stone-50 dark:bg-obsidian-900 p-3 flex items-center justify-between gap-2";
+          card.innerHTML = `
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${escapeAttr(item.photo)}" alt="${escapeAttr(titleText)}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+              <div class="truncate">
+                <p class="text-xs font-bold truncate text-zinc-900 dark:text-white">${escapeHtml(titleText)}</p>
+                <p class="text-[11px] text-gold-500">${escapeHtml(t("cat_" + item.category) || item.category)}</p>
+              </div>
+            </div>
+            <button type="button" class="px-2.5 py-1 rounded-lg bg-red-600/90 text-white text-xs font-bold shrink-0 cursor-pointer">&times;</button>
+          `;
+          attachImageFallback(card.querySelector("img"), titleText);
+          card.querySelector("button").addEventListener("click", () => {
+            galleryItems = galleryItems.filter((x) => x.id !== item.id);
+            saveJSON(STORAGE_KEYS.GALLERY, galleryItems);
+            renderGallery();
+            renderAdminGallery();
+          });
+          wrap.appendChild(card);
+        });
+      }
+
+      function renderAdminReviews() {
+        const wrap = document.getElementById("admin-reviews-list");
+        wrap.innerHTML = "";
+
+        if (!reviews.length) {
+          wrap.innerHTML = `<p class="text-xs text-zinc-500">${t("reviews_empty_title")}</p>`;
+          return;
+        }
+
+        reviews.forEach((rev) => {
+          const row = document.createElement("div");
+          row.className = "rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-stone-50 dark:bg-obsidian-900 p-4 flex items-center justify-between gap-3";
+          row.innerHTML = `
+            <div>
+              <p class="font-bold text-sm text-zinc-900 dark:text-white">${escapeHtml(rev.name)} (${rev.rating}★)</p>
+              <p class="text-xs text-zinc-600 dark:text-zinc-300 mt-0.5">${escapeHtml(rev.text)}</p>
+            </div>
+            <button type="button" class="px-3 py-1.5 rounded-xl bg-red-600/90 text-white text-xs font-bold shrink-0 cursor-pointer">${t("btn_delete")}</button>
+          `;
+          row.querySelector("button").addEventListener("click", () => {
+            reviews = reviews.filter((x) => x.id !== rev.id);
+            saveJSON(STORAGE_KEYS.REVIEWS, reviews);
+            renderReviews();
+            renderAdminReviews();
+          });
+          wrap.appendChild(row);
+        });
+      }
+
+      function fillSettingsInputs() {
+        document.getElementById("cfg-phone").value = settings.phone || "";
+        document.getElementById("cfg-hours").value = settings.hours || "09:00 — 21:00";
+        document.getElementById("cfg-telegram").value = settings.telegram || "";
+        document.getElementById("cfg-instagram").value = settings.instagram || "";
+        document.getElementById("cfg-admin-user").value = adminCreds.user || "admin";
+        document.getElementById("cfg-admin-pass").value = "";
+      }
+
+      function readFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function initAdminPanel() {
+        document.getElementById("open-admin-btn").addEventListener("click", () => openAdminModal("bookings"));
+        document.getElementById("mobile-admin-btn").addEventListener("click", () => {
+          document.getElementById("mobile-drawer").classList.add("hidden");
+          openAdminModal("bookings");
+        });
+        document.getElementById("barbers-add-trigger").addEventListener("click", () => openAdminModal("barbers"));
+        document.getElementById("close-admin-btn").addEventListener("click", closeAdminModal);
+
+        document.getElementById("admin-logout-btn").addEventListener("click", () => {
+          isAdminLoggedIn = false;
+          document.getElementById("admin-login-view").classList.remove("hidden");
+          document.getElementById("admin-dashboard-view").classList.add("hidden");
+          document.getElementById("admin-logout-btn").classList.add("hidden");
+        });
+
+        // Login form
+        document.getElementById("admin-login-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const u = document.getElementById("admin-user-input").value.trim();
+          const p = document.getElementById("admin-pass-input").value;
+          const errEl = document.getElementById("admin-login-error");
+
+          if (u === adminCreds.user && p === adminCreds.pass) {
+            isAdminLoggedIn = true;
+            errEl.classList.add("hidden");
+            document.getElementById("admin-pass-input").value = "";
+            showAdminDashboard("bookings");
+            showToast("Admin access granted", "success");
+          } else {
+            errEl.textContent = currentLang === "en" ? "Invalid login or password." : "Login yoki parol noto‘g‘ri.";
+            errEl.classList.remove("hidden");
+          }
+        });
+
+        // Admin tab switching
+        document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => switchAdminTab(btn.dataset.adminTab));
+        });
+
+        // Add service
+        document.getElementById("admin-add-service-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const uz = document.getElementById("new-srv-uz").value.trim();
+          const ru = document.getElementById("new-srv-ru").value.trim();
+          const en = document.getElementById("new-srv-en").value.trim();
+          const price = document.getElementById("new-srv-price").value.trim();
+          if (!uz || !ru || !en) return;
+
+          services.push({
+            id: `srv-${Date.now()}`,
+            uz,
+            ru,
+            en,
+            desc_uz: uz,
+            desc_ru: ru,
+            desc_en: en,
+            price
+          });
+          saveJSON(STORAGE_KEYS.SERVICES, services);
+          e.target.reset();
+          renderServices();
+          renderAdminServices();
+          populateBookingSelects();
+          showToast("Service added", "success");
+        });
+
+        // Add haircut
+        document.getElementById("admin-add-haircut-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("new-hc-name").value.trim();
+          const descStr = document.getElementById("new-hc-desc").value.trim();
+          const price = document.getElementById("new-hc-price").value.trim();
+          if (!name || !descStr) return;
+
+          haircuts.push({
+            id: `hc-${Date.now()}`,
+            name,
+            photo: PHOTO_POOL.fade2,
+            price,
+            active: true,
+            desc: { uz: descStr, ru: descStr, en: descStr }
+          });
+          saveJSON(STORAGE_KEYS.HAIRCUTS, haircuts);
+          e.target.reset();
+          renderHaircuts();
+          renderAdminHaircuts();
+          populateBookingSelects();
+          showToast("Haircut added", "success");
+        });
+
+        // Add Barber Master
+        document.getElementById("admin-add-barber-form").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const name = document.getElementById("barber-name-input").value.trim();
+          const specialty = document.getElementById("barber-spec-input").value.trim();
+          const experience = document.getElementById("barber-exp-input").value.trim();
+          const bestHaircuts = document.getElementById("barber-best-input").value.trim();
+          const photoFile = document.getElementById("barber-photo-file").files[0];
+          const photoUrl = document.getElementById("barber-photo-url").value.trim();
+          const portfolioFiles = Array.from(document.getElementById("barber-portfolio-files").files || []);
+
+          if (!name || !specialty || !experience || !bestHaircuts) return;
+
+          let finalPhoto = photoUrl || createFallbackSvgDataUri(name);
+          if (photoFile) {
+            finalPhoto = await readFileAsDataUrl(photoFile);
+          }
+
+          const portfolioDataUrls = [];
+          for (const f of portfolioFiles.slice(0, 6)) {
+            portfolioDataUrls.push(await readFileAsDataUrl(f));
+          }
+
+          barbers.push({
+            id: `brb-${Date.now()}`,
+            name,
+            specialty,
+            experience,
+            bestHaircuts,
+            photo: finalPhoto,
+            portfolio: portfolioDataUrls
+          });
+
+          saveJSON(STORAGE_KEYS.BARBERS, barbers);
+          e.target.reset();
+          renderBarbers();
+          renderAdminBarbers();
+          populateBookingSelects();
+          renderTimeSlots();
+          showToast(`${name} added`, "success");
+        });
+
+        // Add Gallery Photo
+        document.getElementById("admin-add-gallery-form").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const category = document.getElementById("gallery-cat-select").value;
+          const titleStr = document.getElementById("gallery-title-input").value.trim();
+          const file = document.getElementById("gallery-file-input").files[0];
+          const urlVal = document.getElementById("gallery-url-input").value.trim();
+
+          if (!titleStr) return;
+
+          let imgSrc = urlVal || createFallbackSvgDataUri(titleStr);
+          if (file) {
+            imgSrc = await readFileAsDataUrl(file);
+          }
+
+          galleryItems.unshift({
+            id: `gal-${Date.now()}`,
+            category,
+            photo: imgSrc,
+            title: { uz: titleStr, ru: titleStr, en: titleStr }
+          });
+
+          saveJSON(STORAGE_KEYS.GALLERY, galleryItems);
+          e.target.reset();
+          renderGallery();
+          renderAdminGallery();
+          showToast("Photo added to gallery", "success");
+        });
+
+        // Save contact settings
+        document.getElementById("admin-contact-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          settings = {
+            phone: document.getElementById("cfg-phone").value.trim(),
+            hours: document.getElementById("cfg-hours").value.trim() || "09:00 — 21:00",
+            telegram: document.getElementById("cfg-telegram").value.trim() || "https://t.me",
+            instagram: document.getElementById("cfg-instagram").value.trim() || "https://instagram.com"
+          };
+          saveJSON(STORAGE_KEYS.SETTINGS, settings);
+          renderContactInfo();
+          showToast("Contact settings saved", "success");
+        });
+
+        // Update admin login/password
+        document.getElementById("admin-credentials-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const newUser = document.getElementById("cfg-admin-user").value.trim();
+          const newPass = document.getElementById("cfg-admin-pass").value;
+          if (!newUser || !newPass || newPass.length < 4) return;
+          adminCreds = { user: newUser, pass: newPass };
+          saveJSON(STORAGE_KEYS.AUTH, adminCreds);
+          document.getElementById("cfg-admin-pass").value = "";
+          showToast("Admin credentials updated", "success");
+        });
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* INSTANT SITE-WIDE SEARCH                                            */
+      /* ------------------------------------------------------------------- */
+      function initSearchModal() {
+        const modal = document.getElementById("search-modal");
+        const input = document.getElementById("global-search-input");
+        const resultsBox = document.getElementById("global-search-results");
+
+        function openSearch() {
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+          input.value = "";
+          renderSearchResults("");
+          setTimeout(() => input.focus(), 60);
+        }
+
+        function closeSearch() {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+
+        function renderSearchResults(q) {
+          const query = (q || "").trim().toLowerCase();
+          resultsBox.innerHTML = "";
+
+          const entries = [];
+
+          haircuts.filter((h) => h.active !== false).forEach((h) => {
+            entries.push({
+              tag: t("nav_haircuts"),
+              title: h.name,
+              href: "#haircuts"
+            });
+          });
+
+          services.forEach((s) => {
+            const label = s[currentLang] || s.uz || s.en;
+            entries.push({
+              tag: t("nav_services"),
+              title: label,
+              href: "#services"
+            });
+          });
+
+          [
+            { tag: "Section", title: t("nav_booking"), href: "#booking" },
+            { tag: "Section", title: t("nav_barbers"), href: "#barbers" },
+            { tag: "Section", title: t("nav_gallery"), href: "#gallery" },
+            { tag: "Section", title: t("nav_reviews"), href: "#reviews" },
+            { tag: "Section", title: t("nav_contact"), href: "#contact" }
+          ].forEach((sec) => entries.push(sec));
+
+          const filtered = query
+            ? entries.filter((item) => item.title.toLowerCase().includes(query) || item.tag.toLowerCase().includes(query))
+            : entries.slice(0, 10);
+
+          if (!filtered.length) {
+            resultsBox.innerHTML = `<p class="text-zinc-500 text-center py-6">No matching results found.</p>`;
+            return;
+          }
+
+          filtered.forEach((item) => {
+            const link = document.createElement("a");
+            link.href = item.href;
+            link.className = "flex items-center justify-between px-4 py-2.5 rounded-xl hover:bg-gold-500/15 transition";
+            link.innerHTML = `
+              <span class="font-medium text-zinc-900 dark:text-white">${escapeHtml(item.title)}</span>
+              <span class="text-[11px] uppercase tracking-wider text-gold-500 font-semibold">${escapeHtml(item.tag)}</span>
+            `;
+            link.addEventListener("click", closeSearch);
+            resultsBox.appendChild(link);
+          });
+        }
+
+        document.getElementById("open-search-btn").addEventListener("click", openSearch);
+        document.getElementById("close-search-btn").addEventListener("click", closeSearch);
+        input.addEventListener("input", () => renderSearchResults(input.value));
+        modal.addEventListener("click", (e) => {
+          if (e.target.id === "search-modal") closeSearch();
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            closeSearch();
+            closeLightbox();
+          }
+        });
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* MOBILE MENU, SCROLL REVEAL, ANIMATED COUNTERS & PRELOADER           */
+      /* ------------------------------------------------------------------- */
+      function initMobileMenu() {
+        const btn = document.getElementById("mobile-menu-btn");
+        const drawer = document.getElementById("mobile-drawer");
+
+        btn.addEventListener("click", () => {
+          drawer.classList.toggle("hidden");
+        });
+
+        document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+          link.addEventListener("click", () => drawer.classList.add("hidden"));
+        });
+      }
+
+      function initScrollRevealAndCounters() {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+
+        document.querySelectorAll(".reveal-on-scroll").forEach((el) => observer.observe(el));
+
+        // Animated counters
+        document.querySelectorAll("[data-counter]").forEach((el) => {
+          const target = parseInt(el.dataset.counter, 10) || 0;
+          let current = 0;
+          const stepTime = 35;
+          const totalSteps = 24;
+          const increment = target / totalSteps;
+
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              el.textContent = String(target);
+              clearInterval(timer);
+            } else {
+              el.textContent = String(Math.floor(current));
+            }
+          }, stepTime);
+        });
+      }
+
+      function hidePreloader() {
+        const pre = document.getElementById("preloader");
+        if (!pre) return;
+        pre.style.opacity = "0";
+        setTimeout(() => {
+          pre.style.display = "none";
+        }, 450);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str);
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* BOOTSTRAP APPLICATION                                               */
+      /* ------------------------------------------------------------------- */
+      document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("footer-year").textContent = String(new Date().getFullYear());
+
+        attachImageFallback(
+          document.getElementById("hero-barber-img"),
+          "YOUR STYLE. YOUR IDENTITY."
+        );
+
+        initTheme();
+        initLanguageSwitcher();
+        initMobileMenu();
+        initSearchModal();
+        initLightbox();
+        initBookingSystem();
+        initReviewForm();
+        initAdminPanel();
+        initScrollRevealAndCounters();
+
+        document.getElementById("haircut-filter-input").addEventListener("input", renderHaircuts);
+
+        applyTranslations();
+        setTimeout(hidePreloader, 350);
+      });
+
+      window.addEventListener("load", () => {
+        setTimeout(hidePreloader, 250);
+      });
+    })();
+  </script>
+</body>
+</html>
